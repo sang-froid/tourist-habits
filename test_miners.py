@@ -1,0 +1,108 @@
+"""Tests : python -m unittest test_miners -v"""
+import math
+import os
+import random
+import tempfile
+import unittest
+from collections import Counter
+from itertools import combinations
+
+from miners import apriori, dcharm, declat, eclat, read_db, run
+
+A, C, D, T, W = 1, 2, 3, 4, 5
+PAPER = [frozenset(t) for t in ([A, C, T, W], [C, D, W], [A, C, T, W], [A, C, D, W], [A, C, D, T, W], [C, D, T])]
+
+
+def brute_force(db, minsup):
+    counts = Counter()
+    for t in db:
+        for k in range(1, len(t) + 1):
+            counts.update(frozenset(c) for c in combinations(sorted(t), k))
+    return {x: s for x, s in counts.items() if s >= minsup}
+
+
+def closed_of(freq):
+    return {x: s for x, s in freq.items() if not any(x < y and s == sy for y, sy in freq.items())}
+
+
+class PaperExample(unittest.TestCase):
+    def test_apriori(self):
+        self.assertEqual(apriori(PAPER, 3), brute_force(PAPER, 3))
+
+    def test_eclat(self):
+        self.assertEqual(eclat(PAPER, 3), brute_force(PAPER, 3))
+
+    def test_declat(self):
+        self.assertEqual(declat(PAPER, 3), brute_force(PAPER, 3))
+
+    def test_dcharm(self):
+        expected = {frozenset(x): s for x, s in [((C,), 6), ((C, W), 5), ((C, D), 4), ((C, T), 4),
+                                                 ((A, C, W), 4), ((C, D, W), 3), ((A, C, T, W), 3)]}
+        self.assertEqual(dcharm(PAPER, 3), expected)
+        self.assertEqual(expected, closed_of(brute_force(PAPER, 3)))
+
+
+class RandomBases(unittest.TestCase):
+    def bases(self):
+        rng = random.Random(4)
+        for _ in range(30):
+            db = [frozenset(rng.sample(range(1, 9), rng.randint(1, 6))) for _ in range(rng.randint(5, 25))]
+            yield db, rng.randint(1, 5)
+
+    def check(self, algo, closed=False):
+        for db, minsup in self.bases():
+            expected = brute_force(db, minsup)
+            self.assertEqual(algo(db, minsup), closed_of(expected) if closed else expected, (db, minsup))
+
+    def test_apriori(self):
+        self.check(apriori)
+
+    def test_eclat(self):
+        self.check(eclat)
+
+    def test_declat(self):
+        self.check(declat)
+
+    def test_dcharm(self):
+        self.check(dcharm, closed=True)
+
+
+class IndonesiaBase(unittest.TestCase):
+    db = read_db("indonesie_lieux.txt")
+    minsup = math.ceil(0.02 * len(db))
+    expected = brute_force(db, minsup)
+
+    def test_frequent(self):
+        for algo in (apriori, eclat, declat):
+            with self.subTest(algo=algo.__name__):
+                self.assertEqual(algo(self.db, self.minsup), self.expected)
+
+    def test_closed(self):
+        self.assertEqual(dcharm(self.db, self.minsup), closed_of(self.expected))
+
+
+class Run(unittest.TestCase):
+    def setUp(self):
+        fd, self.path = tempfile.mkstemp(suffix=".txt")
+        with os.fdopen(fd, "w") as f:
+            f.write("# base de l'article\n" + "\n".join(" ".join(map(str, sorted(t))) for t in PAPER) + "\n")
+
+    def tearDown(self):
+        os.remove(self.path)
+
+    def test_output_shape(self):
+        patterns, secs = run("dCharm", self.path, 0.5)
+        self.assertEqual(patterns[0], ((C,), 6))
+        self.assertEqual(len(patterns), 7)
+        self.assertEqual([s for _, s in patterns], sorted((s for _, s in patterns), reverse=True))
+        self.assertGreaterEqual(secs, 0)
+
+    def test_bad_arguments(self):
+        with self.assertRaises(ValueError):
+            run("fpgrowth", self.path, 0.5)
+        with self.assertRaises(ValueError):
+            run("apriori", self.path, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

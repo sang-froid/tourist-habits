@@ -1,0 +1,37 @@
+{
+  "n_sejours": 6409,
+  "min_sup": 0.01,
+  "min_sup_abs": 65,
+  "fermes": 351,
+  "frequents": 351,
+  "regles": 1718,
+  "temps_dcharm_s": 0.0518,
+  "regions_par_sejour": {
+    "Bali": 6052,
+    "Bali + Yogyakarta": 231,
+    "Malang": 51,
+    "Malang + Yogyakarta": 38,
+    "Bali + Malang": 28,
+    "Bali + Malang + Yogyakarta": 9
+  },
+  "lieux_par_sejour": {
+    "2": 4908,
+    "3": 1123,
+    "4": 298,
+    "5": 59,
+    "6": 15,
+    "7": 3,
+    "8": 3
+  },
+  "dataset": {
+    "visites": 52930,
+    "touristes": 33530,
+    "touristes_table_user": 33530,
+    "attractions": 30,
+    "annees": [
+      2013,
+      2022
+    ],
+    "lieux_differents_visites": 30
+  }
+}

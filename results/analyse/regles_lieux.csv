@@ -1,0 +1,135 @@
+si,alors,support,support_pct,confiance,lift
+Rizières Tegalalang,Monkey Forest (Ubud),1964,30.64,0.689,1.16
+Nusa Dua Beach + Rizières Tegalalang,Monkey Forest (Ubud),82,1.28,0.607,1.02
+Cascade Tegenungan,Monkey Forest (Ubud),765,11.94,0.582,0.98
+Monkey Forest (Ubud),Rizières Tegalalang,1964,30.64,0.515,1.16
+Rizières Tegalalang + Cascade Tegenungan,Monkey Forest (Ubud),308,4.81,0.488,0.82
+Cascade Tegenungan,Rizières Tegalalang,631,9.85,0.48,1.08
+Seminyak Beach + Rizières Tegalalang,Monkey Forest (Ubud),79,1.23,0.454,0.76
+Sanur Beach + Rizières Tegalalang,Monkey Forest (Ubud),77,1.2,0.443,0.74
+Waterbom Bali,Monkey Forest (Ubud),388,6.05,0.429,0.72
+Nusa Dua Beach,Monkey Forest (Ubud),215,3.35,0.425,0.71
+Sanur Beach,Monkey Forest (Ubud),275,4.29,0.424,0.71
+Uluwatu Temple,Tanah Lot Temple,537,8.38,0.423,1.88
+Kuta Beach + Rizières Tegalalang,Monkey Forest (Ubud),70,1.09,0.417,0.7
+Monkey Forest (Ubud) + Cascade Tegenungan,Rizières Tegalalang,308,4.81,0.403,0.91
+Seminyak Beach,Monkey Forest (Ubud),282,4.4,0.394,0.66
+Rizières Tegalalang + Uluwatu Temple,Tanah Lot Temple,124,1.93,0.386,1.71
+Rizières Tegalalang + Uluwatu Temple,Monkey Forest (Ubud),124,1.93,0.386,0.65
+Tanah Lot Temple + Rizières Tegalalang,Monkey Forest (Ubud),142,2.22,0.385,0.65
+Nusa Dua Beach + Monkey Forest (Ubud),Rizières Tegalalang,82,1.28,0.381,0.86
+Tanah Lot Temple,Uluwatu Temple,537,8.38,0.372,1.88
+Tanah Lot Temple,Monkey Forest (Ubud),528,8.24,0.365,0.61
+Uluwatu Temple,Monkey Forest (Ubud),453,7.07,0.357,0.6
+Tanah Lot Temple + Rizières Tegalalang,Uluwatu Temple,124,1.93,0.336,1.7
+Kuta Beach + Monkey Forest (Ubud),Rizières Tegalalang,70,1.09,0.303,0.68
+Monkey Forest (Ubud) + Seminyak Beach,Rizières Tegalalang,79,1.23,0.28,0.63
+Monkey Forest (Ubud) + Sanur Beach,Rizières Tegalalang,77,1.2,0.28,0.63
+Monkey Forest (Ubud) + Uluwatu Temple,Tanah Lot Temple,126,1.97,0.278,1.23
+Monkey Forest (Ubud) + Uluwatu Temple,Rizières Tegalalang,124,1.93,0.274,0.62
+Kuta Beach,Monkey Forest (Ubud),231,3.6,0.273,0.46
+Monkey Forest (Ubud) + Tanah Lot Temple,Rizières Tegalalang,142,2.22,0.269,0.6
+Sanur Beach,Rizières Tegalalang,174,2.71,0.269,0.6
+Nusa Dua Beach,Rizières Tegalalang,135,2.11,0.267,0.6
+Kuta Beach,Waterbom Bali,222,3.46,0.263,1.86
+Tanah Lot Temple,Rizières Tegalalang,369,5.76,0.255,0.57
+Uluwatu Temple,Rizières Tegalalang,321,5.01,0.253,0.57
+Waterbom Bali,Kuta Beach,222,3.46,0.245,1.86
+Seminyak Beach,Rizières Tegalalang,174,2.71,0.243,0.55
+Monkey Forest (Ubud) + Tanah Lot Temple,Uluwatu Temple,126,1.97,0.239,1.21
+Tanah Lot Temple + Uluwatu Temple,Monkey Forest (Ubud),126,1.97,0.235,0.39
+Cascade Tegenungan,Monkey Forest (Ubud) + Rizières Tegalalang,308,4.81,0.234,0.76
+Tanah Lot Temple + Uluwatu Temple,Rizières Tegalalang,124,1.93,0.231,0.52
+Rizières Tegalalang,Cascade Tegenungan,631,9.85,0.221,1.08
+Nusa Dua Beach,Tanah Lot Temple,107,1.67,0.211,0.94
+Nusa Dua Beach,Uluwatu Temple,104,1.62,0.206,1.04
+Monkey Forest (Ubud),Cascade Tegenungan,765,11.94,0.201,0.98
+Kuta Beach,Rizières Tegalalang,168,2.62,0.199,0.45
+Kuta Beach,Tanah Lot Temple,166,2.59,0.196,0.87
+Seminyak Beach,Tanah Lot Temple,139,2.17,0.194,0.86
+Nusa Dua Beach,Monkey Forest (Ubud) + Rizières Tegalalang,82,1.28,0.162,0.53
+Kuta Beach,Uluwatu Temple,136,2.12,0.161,0.81
+Monkey Forest (Ubud) + Rizières Tegalalang,Cascade Tegenungan,308,4.81,0.157,0.76
+Sanur Beach,Tanah Lot Temple,101,1.58,0.156,0.69
+Waterbom Bali,Uluwatu Temple,134,2.09,0.148,0.75
+Seminyak Beach,Uluwatu Temple,106,1.65,0.148,0.75
+Seminyak Beach,Cascade Tegenungan,103,1.61,0.144,0.7
+Monkey Forest (Ubud),Tanah Lot Temple,528,8.24,0.138,0.61
+Nusa Dua Beach,Seminyak Beach,70,1.09,0.138,1.24
+Waterbom Bali,Rizières Tegalalang,123,1.92,0.136,0.31
+Nusa Dua Beach,Kuta Beach,68,1.06,0.134,1.02
+Sanur Beach,Cascade Tegenungan,87,1.36,0.134,0.65
+Sanur Beach,Uluwatu Temple,85,1.33,0.131,0.66
+Rizières Tegalalang,Tanah Lot Temple,369,5.76,0.13,0.57
+Seminyak Beach,Kuta Beach,91,1.42,0.127,0.96
+Cascade Tegenungan,Tanah Lot Temple,160,2.5,0.122,0.54
+Sanur Beach,Monkey Forest (Ubud) + Rizières Tegalalang,77,1.2,0.119,0.39
+Monkey Forest (Ubud),Uluwatu Temple,453,7.07,0.119,0.6
+Sanur Beach,Kuta Beach,76,1.19,0.117,0.89
+Waterbom Bali,Tanah Lot Temple,104,1.62,0.115,0.51
+Tanah Lot Temple,Kuta Beach,166,2.59,0.115,0.87
+Sanur Beach,Seminyak Beach,74,1.15,0.114,1.02
+Rizières Tegalalang,Uluwatu Temple,321,5.01,0.113,0.57
+Tanah Lot Temple,Cascade Tegenungan,160,2.5,0.111,0.54
+Seminyak Beach,Monkey Forest (Ubud) + Rizières Tegalalang,79,1.23,0.11,0.36
+Rizières Tegalalang,Monkey Forest (Ubud) + Cascade Tegenungan,308,4.81,0.108,0.91
+Kuta Beach,Seminyak Beach,91,1.42,0.108,0.96
+Uluwatu Temple,Kuta Beach,136,2.12,0.107,0.81
+Uluwatu Temple,Waterbom Bali,134,2.09,0.106,0.75
+Seminyak Beach,Sanur Beach,74,1.15,0.103,1.02
+Kuta Beach,Cascade Tegenungan,87,1.36,0.103,0.5
+Monkey Forest (Ubud),Waterbom Bali,388,6.05,0.102,0.72
+Uluwatu Temple,Monkey Forest (Ubud) + Tanah Lot Temple,126,1.97,0.099,1.21
+Tanah Lot Temple,Monkey Forest (Ubud) + Rizières Tegalalang,142,2.22,0.098,0.32
+Seminyak Beach,Nusa Dua Beach,70,1.09,0.098,1.24
+Uluwatu Temple,Tanah Lot Temple + Rizières Tegalalang,124,1.93,0.098,1.7
+Uluwatu Temple,Monkey Forest (Ubud) + Rizières Tegalalang,124,1.93,0.098,0.32
+Tanah Lot Temple,Seminyak Beach,139,2.17,0.096,0.86
+Seminyak Beach,Waterbom Bali,67,1.05,0.094,0.66
+Uluwatu Temple,Cascade Tegenungan,118,1.84,0.093,0.45
+Kuta Beach,Sanur Beach,76,1.19,0.09,0.89
+Cascade Tegenungan,Uluwatu Temple,118,1.84,0.09,0.45
+Tanah Lot Temple,Monkey Forest (Ubud) + Uluwatu Temple,126,1.97,0.087,1.23
+Tanah Lot Temple,Rizières Tegalalang + Uluwatu Temple,124,1.93,0.086,1.71
+Uluwatu Temple,Seminyak Beach,106,1.65,0.084,0.75
+Kuta Beach,Monkey Forest (Ubud) + Rizières Tegalalang,70,1.09,0.083,0.27
+Uluwatu Temple,Nusa Dua Beach,104,1.62,0.082,1.04
+Monkey Forest (Ubud),Rizières Tegalalang + Cascade Tegenungan,308,4.81,0.081,0.82
+Kuta Beach,Nusa Dua Beach,68,1.06,0.08,1.02
+Cascade Tegenungan,Seminyak Beach,103,1.61,0.078,0.7
+Tanah Lot Temple,Nusa Dua Beach,107,1.67,0.074,0.94
+Waterbom Bali,Seminyak Beach,67,1.05,0.074,0.66
+Monkey Forest (Ubud),Seminyak Beach,282,4.4,0.074,0.66
+Monkey Forest (Ubud) + Rizières Tegalalang,Tanah Lot Temple,142,2.22,0.072,0.32
+Monkey Forest (Ubud),Sanur Beach,275,4.29,0.072,0.71
+Tanah Lot Temple,Waterbom Bali,104,1.62,0.072,0.51
+Tanah Lot Temple,Sanur Beach,101,1.58,0.07,0.69
+Uluwatu Temple,Sanur Beach,85,1.33,0.067,0.66
+Cascade Tegenungan,Sanur Beach,87,1.36,0.066,0.65
+Cascade Tegenungan,Kuta Beach,87,1.36,0.066,0.5
+Monkey Forest (Ubud) + Rizières Tegalalang,Uluwatu Temple,124,1.93,0.063,0.32
+Rizières Tegalalang,Sanur Beach,174,2.71,0.061,0.6
+Rizières Tegalalang,Seminyak Beach,174,2.71,0.061,0.55
+Monkey Forest (Ubud),Kuta Beach,231,3.6,0.061,0.46
+Rizières Tegalalang,Kuta Beach,168,2.62,0.059,0.45
+Monkey Forest (Ubud),Nusa Dua Beach,215,3.35,0.056,0.71
+Rizières Tegalalang,Monkey Forest (Ubud) + Tanah Lot Temple,142,2.22,0.05,0.6
+Rizières Tegalalang,Nusa Dua Beach,135,2.11,0.047,0.6
+Rizières Tegalalang,Monkey Forest (Ubud) + Uluwatu Temple,124,1.93,0.044,0.62
+Rizières Tegalalang,Tanah Lot Temple + Uluwatu Temple,124,1.93,0.044,0.52
+Rizières Tegalalang,Waterbom Bali,123,1.92,0.043,0.31
+Monkey Forest (Ubud) + Rizières Tegalalang,Nusa Dua Beach,82,1.28,0.042,0.53
+Monkey Forest (Ubud) + Rizières Tegalalang,Seminyak Beach,79,1.23,0.04,0.36
+Monkey Forest (Ubud) + Rizières Tegalalang,Sanur Beach,77,1.2,0.039,0.39
+Monkey Forest (Ubud),Tanah Lot Temple + Rizières Tegalalang,142,2.22,0.037,0.65
+Monkey Forest (Ubud) + Rizières Tegalalang,Kuta Beach,70,1.09,0.036,0.27
+Monkey Forest (Ubud),Tanah Lot Temple + Uluwatu Temple,126,1.97,0.033,0.39
+Monkey Forest (Ubud),Rizières Tegalalang + Uluwatu Temple,124,1.93,0.033,0.65
+Rizières Tegalalang,Nusa Dua Beach + Monkey Forest (Ubud),82,1.28,0.029,0.86
+Rizières Tegalalang,Monkey Forest (Ubud) + Seminyak Beach,79,1.23,0.028,0.63
+Rizières Tegalalang,Monkey Forest (Ubud) + Sanur Beach,77,1.2,0.027,0.63
+Rizières Tegalalang,Kuta Beach + Monkey Forest (Ubud),70,1.09,0.025,0.68
+Monkey Forest (Ubud),Nusa Dua Beach + Rizières Tegalalang,82,1.28,0.021,1.02
+Monkey Forest (Ubud),Seminyak Beach + Rizières Tegalalang,79,1.23,0.021,0.76
+Monkey Forest (Ubud),Sanur Beach + Rizières Tegalalang,77,1.2,0.02,0.74
+Monkey Forest (Ubud),Kuta Beach + Rizières Tegalalang,70,1.09,0.018,0.7

@@ -1,0 +1,50 @@
+package,nb_lieux,support,support_pct,regions,types
+Monkey Forest (Ubud) + Rizières Tegalalang,2,1964,30.64,Bali,Nature & Wildlife Areas + Points of Interest & Landmarks
+Monkey Forest (Ubud) + Cascade Tegenungan,2,765,11.94,Bali,Nature & Wildlife Areas + Waterfalls
+Rizières Tegalalang + Cascade Tegenungan,2,631,9.85,Bali,Points of Interest & Landmarks + Waterfalls
+Tanah Lot Temple + Uluwatu Temple,2,537,8.38,Bali,Religious Sites + Religious Sites
+Monkey Forest (Ubud) + Tanah Lot Temple,2,528,8.24,Bali,Nature & Wildlife Areas + Religious Sites
+Monkey Forest (Ubud) + Uluwatu Temple,2,453,7.07,Bali,Nature & Wildlife Areas + Religious Sites
+Monkey Forest (Ubud) + Waterbom Bali,2,388,6.05,Bali,Nature & Wildlife Areas + Water Parks
+Tanah Lot Temple + Rizières Tegalalang,2,369,5.76,Bali,Religious Sites + Points of Interest & Landmarks
+Rizières Tegalalang + Uluwatu Temple,2,321,5.01,Bali,Points of Interest & Landmarks + Religious Sites
+Monkey Forest (Ubud) + Rizières Tegalalang + Cascade Tegenungan,3,308,4.81,Bali,Nature & Wildlife Areas + Points of Interest & Landmarks + Waterfalls
+Monkey Forest (Ubud) + Seminyak Beach,2,282,4.4,Bali,Nature & Wildlife Areas + Beaches
+Monkey Forest (Ubud) + Sanur Beach,2,275,4.29,Bali,Nature & Wildlife Areas + Beaches
+Kuta Beach + Monkey Forest (Ubud),2,231,3.6,Bali,Beaches + Nature & Wildlife Areas
+Kuta Beach + Waterbom Bali,2,222,3.46,Bali,Beaches + Water Parks
+Nusa Dua Beach + Monkey Forest (Ubud),2,215,3.35,Bali,Beaches + Nature & Wildlife Areas
+Sanur Beach + Rizières Tegalalang,2,174,2.71,Bali,Beaches + Points of Interest & Landmarks
+Seminyak Beach + Rizières Tegalalang,2,174,2.71,Bali,Beaches + Points of Interest & Landmarks
+Kuta Beach + Rizières Tegalalang,2,168,2.62,Bali,Beaches + Points of Interest & Landmarks
+Kuta Beach + Tanah Lot Temple,2,166,2.59,Bali,Beaches + Religious Sites
+Tanah Lot Temple + Cascade Tegenungan,2,160,2.5,Bali,Religious Sites + Waterfalls
+Monkey Forest (Ubud) + Tanah Lot Temple + Rizières Tegalalang,3,142,2.22,Bali,Nature & Wildlife Areas + Religious Sites + Points of Interest & Landmarks
+Seminyak Beach + Tanah Lot Temple,2,139,2.17,Bali,Beaches + Religious Sites
+Kuta Beach + Uluwatu Temple,2,136,2.12,Bali,Beaches + Religious Sites
+Nusa Dua Beach + Rizières Tegalalang,2,135,2.11,Bali,Beaches + Points of Interest & Landmarks
+Uluwatu Temple + Waterbom Bali,2,134,2.09,Bali,Religious Sites + Water Parks
+Monkey Forest (Ubud) + Tanah Lot Temple + Uluwatu Temple,3,126,1.97,Bali,Nature & Wildlife Areas + Religious Sites + Religious Sites
+Monkey Forest (Ubud) + Rizières Tegalalang + Uluwatu Temple,3,124,1.93,Bali,Nature & Wildlife Areas + Points of Interest & Landmarks + Religious Sites
+Tanah Lot Temple + Rizières Tegalalang + Uluwatu Temple,3,124,1.93,Bali,Religious Sites + Points of Interest & Landmarks + Religious Sites
+Rizières Tegalalang + Waterbom Bali,2,123,1.92,Bali,Points of Interest & Landmarks + Water Parks
+Cascade Tegenungan + Uluwatu Temple,2,118,1.84,Bali,Waterfalls + Religious Sites
+Nusa Dua Beach + Tanah Lot Temple,2,107,1.67,Bali,Beaches + Religious Sites
+Seminyak Beach + Uluwatu Temple,2,106,1.65,Bali,Beaches + Religious Sites
+Nusa Dua Beach + Uluwatu Temple,2,104,1.62,Bali,Beaches + Religious Sites
+Tanah Lot Temple + Waterbom Bali,2,104,1.62,Bali,Religious Sites + Water Parks
+Seminyak Beach + Cascade Tegenungan,2,103,1.61,Bali,Beaches + Waterfalls
+Sanur Beach + Tanah Lot Temple,2,101,1.58,Bali,Beaches + Religious Sites
+Kuta Beach + Seminyak Beach,2,91,1.42,Bali,Beaches + Beaches
+Kuta Beach + Cascade Tegenungan,2,87,1.36,Bali,Beaches + Waterfalls
+Sanur Beach + Cascade Tegenungan,2,87,1.36,Bali,Beaches + Waterfalls
+Sanur Beach + Uluwatu Temple,2,85,1.33,Bali,Beaches + Religious Sites
+Nusa Dua Beach + Monkey Forest (Ubud) + Rizières Tegalalang,3,82,1.28,Bali,Beaches + Nature & Wildlife Areas + Points of Interest & Landmarks
+Monkey Forest (Ubud) + Seminyak Beach + Rizières Tegalalang,3,79,1.23,Bali,Nature & Wildlife Areas + Beaches + Points of Interest & Landmarks
+Monkey Forest (Ubud) + Sanur Beach + Rizières Tegalalang,3,77,1.2,Bali,Nature & Wildlife Areas + Beaches + Points of Interest & Landmarks
+Kuta Beach + Sanur Beach,2,76,1.19,Bali,Beaches + Beaches
+Sanur Beach + Seminyak Beach,2,74,1.15,Bali,Beaches + Beaches
+Kuta Beach + Monkey Forest (Ubud) + Rizières Tegalalang,3,70,1.09,Bali,Beaches + Nature & Wildlife Areas + Points of Interest & Landmarks
+Nusa Dua Beach + Seminyak Beach,2,70,1.09,Bali,Beaches + Beaches
+Kuta Beach + Nusa Dua Beach,2,68,1.06,Bali,Beaches + Beaches
+Seminyak Beach + Waterbom Bali,2,67,1.05,Bali,Beaches + Water Parks

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitudes touristiques · dEclat / dCharm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0b3b4a; --lagon: #0f766e; --lagon-clair: #14b8a6; --sable: #f6f3ec; --carte: #ffffff;
+    --encre: #0f172a; --gris: #64748b; --trait: #e7e2d8;
+    --ombre: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sable); color: var(--encre); font: 14px/1.5 Inter, system-ui, "Segoe UI", sans-serif; }
+  a { color: var(--lagon); }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; margin: 0; }
+  code { background: #f1efe9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+  .hero { position: relative; color: #fff; padding: 34px 0 78px;
+          background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, .45), transparent 45%),
+                      linear-gradient(135deg, #082f3b 0%, var(--ocean) 45%, var(--lagon) 100%); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px; background: var(--sable);
+                 clip-path: path("M0 30 C 240 0, 480 48, 720 24 S 1200 0, 1600 26 L 1600 48 L 0 48 Z"); }
+  .conteneur { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  .sur-titre { text-transform: uppercase; letter-spacing: .14em; font-size: 11.5px; opacity: .75; }
+  .hero h1 { font-size: 34px; margin: 6px 0; letter-spacing: -.01em; }
+  .hero p { margin: 0; opacity: .85; max-width: 640px; }
+  .chiffres { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .chiffre { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 10px 16px; min-width: 140px; }
+  .chiffre b { display: block; font-size: 20px; font-weight: 600; }
+  .chiffre span { font-size: 12px; opacity: .8; }
+
+  .page { display: grid; grid-template-columns: 310px 1fr; gap: 22px; margin-top: -40px; position: relative; z-index: 1; padding-bottom: 40px; }
+  .carte { background: var(--carte); border-radius: 16px; box-shadow: var(--ombre); }
+  aside > form { padding: 20px; }
+  aside > form + form { margin-top: 16px; }
+  aside h2 { font-size: 17px; margin-bottom: 14px; }
+  .champ { margin-bottom: 14px; }
+  .champ > label, .etiquette { display: block; font-size: 11.5px; font-weight: 600; color: var(--gris); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  select, input[type=text], input[type=number] { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--trait); border-radius: 10px; background: #fff; color: var(--encre); }
+  select:focus, input:focus { outline: 2px solid rgba(20, 184, 166, .35); border-color: var(--lagon-clair); }
+  .algos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .algos input { display: none; }
+  .algos label { border: 1px solid var(--trait); border-radius: 10px; padding: 7px 9px; cursor: pointer; transition: .15s; }
+  .algos label b { display: block; font-weight: 600; font-size: 13.5px; }
+  .algos label span { font-size: 11.5px; color: var(--gris); }
+  .algos input:checked + label { border-color: var(--lagon); background: #ecfdf8; box-shadow: inset 0 0 0 1px var(--lagon); }
+  .curseur { display: flex; align-items: center; gap: 10px; }
+  .curseur input[type=range] { flex: 1; accent-color: var(--lagon); }
+  .curseur input[type=number] { width: 78px; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 12px; cursor: pointer; background: var(--lagon); color: #fff; transition: .15s; }
+  button:hover { background: #0d5f59; }
+  button.clair { background: #ecfdf8; color: var(--lagon); }
+  button.clair:hover { background: #d1fae5; }
+  summary { cursor: pointer; font-weight: 600; }
+  input[type=file] { font-size: 12px; width: 100%; margin-bottom: 10px; }
+  .petit { font-size: 12px; color: var(--gris); }
+
+  main { min-width: 0; }
+  .onglets { display: flex; gap: 4px; background: var(--carte); padding: 6px; border-radius: 14px; box-shadow: var(--ombre); margin-bottom: 18px; }
+  .onglets a { flex: 1; text-align: center; padding: 9px; border-radius: 10px; text-decoration: none; color: var(--gris); font-weight: 600; }
+  .onglets a.actif { background: var(--ocean); color: #fff; }
+  .onglets a:not(.actif):hover { background: var(--sable); color: var(--encre); }
+  .bloc { padding: 22px 24px; }
+  .bloc h2 { font-size: 20px; }
+  .resume { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 18px; }
+  .resume div { background: var(--sable); border-radius: 12px; padding: 12px 14px; }
+  .resume b { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .resume span { font-size: 12px; color: var(--gris); }
+  .outils { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .legende { display: flex; gap: 6px; }
+  .legende .pastille { font-size: 11px; padding: 2px 8px; }
+
+  .liste { border-top: 1px solid var(--trait); }
+  .ligne { display: grid; grid-template-columns: 36px 1fr 190px; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--trait); }
+  .ligne:hover { background: #fcfbf8; }
+  .rang { color: var(--gris); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  .pastilles { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pastille { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .lieu { background: #ccfbf1; color: #115e59; }
+  .continent { background: #e0e7ff; color: #3730a3; }
+  .mode { background: #fef3c7; color: #92400e; }
+  .item { background: #e2e8f0; color: #334155; }
+  .jauge { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+  .jauge .fond { flex: 1; height: 7px; background: #eef2f2; border-radius: 99px; overflow: hidden; }
+  .jauge .fond i { display: block; height: 100%; background: linear-gradient(90deg, var(--lagon), var(--lagon-clair)); border-radius: 99px; }
+  .jauge em { font-style: normal; min-width: 70px; text-align: right; }
+
+  .regle { grid-template-columns: 1fr 22px 1fr 140px 60px; }
+  .fleche { color: var(--gris); text-align: center; font-size: 16px; }
+  .lift { font-weight: 600; text-align: center; border-radius: 8px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+  .lift.fort { background: #ccfbf1; color: #115e59; }
+  .lift.moyen { background: #f0fdfa; color: #0f766e; }
+  .lift.faible { background: #fee2e2; color: #991b1b; }
+  .entete, .entete:hover { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); font-weight: 600; background: none; }
+
+  .accueil { text-align: center; padding: 38px 24px 30px; }
+  .accueil h2 { font-size: 24px; margin-bottom: 6px; }
+  .accueil > p { color: var(--gris); max-width: 560px; margin: 0 auto 24px; }
+  .idees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; }
+  .idee { display: block; border: 1px solid var(--trait); border-radius: 14px; padding: 16px; text-decoration: none; color: var(--encre); transition: .15s; }
+  .idee:hover { border-color: var(--lagon-clair); transform: translateY(-2px); box-shadow: var(--ombre); }
+  .idee .num { font-family: Fraunces, Georgia, serif; font-size: 22px; color: var(--lagon); }
+  .idee h3 { font-size: 15.5px; margin: 4px 0; }
+  .idee p { margin: 0; font-size: 12.5px; color: var(--gris); }
+
+  .comparaison { display: grid; gap: 18px; margin-top: 16px; }
+  .comparaison img { width: 100%; border-radius: 12px; border: 1px solid var(--trait); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--trait); text-align: right; white-space: nowrap; }
+  th { color: var(--gris); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  td.meilleur { color: var(--lagon); font-weight: 600; }
+  .form-ligne { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; margin-top: 12px; }
+  .form-ligne .champ { margin: 0; flex: 1; min-width: 220px; }
+  .erreur { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; }
+  .vide { color: var(--gris); padding: 24px 4px; margin: 0; }
+  footer { text-align: center; color: var(--gris); font-size: 12px; padding: 0 0 26px; }
+
+  @media (max-width: 960px) {
+    .page { grid-template-columns: 1fr; }
+    .resume, .idees { grid-template-columns: 1fr 1fr; }
+    .regle { grid-template-columns: 1fr; }
+    .fleche { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="conteneur">
+    <div class="sur-titre">Master IFRI · Data Mining · Groupe 4</div>
+    <h1>Habitudes touristiques en Indonésie</h1>
+    <p>Quels lieux les touristes visitent-ils ensemble ? Extraction d'itemsets fréquents et fermés avec Apriori, Eclat, dEclat et dCharm.</p>
+    <div class="chiffres">
+      <div class="chiffre"><b>{{ "{:,}".format(infos.n).replace(",", " ") }}</b><span>transactions · {{ infos.nom }}</span></div>
+      <div class="chiffre"><b>{{ infos.nb_items }}</b><span>items distincts</span></div>
+      <div class="chiffre"><b>{{ "%.1f"|format(infos.longueur) }}</b><span>items par transaction</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="conteneur page">
+  <aside>
+    <form class="carte" method="get" action="/">
+      <h2>Paramètres</h2>
+      <div class="champ">
+        <label for="base">Base</label>
+        <select id="base" name="base" onchange="this.form.submit()">
+          {% for id, b in bases.items() %}<option value="{{ id }}" {% if id == p.base %}selected{% endif %}>{{ b[0] }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="champ">
+        <span class="etiquette">Algorithme</span>
+        <div class="algos">
+          {% set details = {"apriori": "en largeur", "eclat": "tidsets", "declat": "diffsets", "dcharm": "itemsets fermés"} %}
+          {% for id, nom in algos.items() %}
+          <input type="radio" id="a-{{ id }}" name="algo" value="{{ id }}" {% if id == p.algo %}checked{% endif %}>
+          <label for="a-{{ id }}"><b>{{ nom }}</b><span>{{ details[id] }}</span></label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="champ">
+        <label for="minsup">Support minimal (%)</label>
+        <div class="curseur">
+          <input type="range" min="0.1" max="20" step="0.1" value="{{ [p.minsup, 20]|min }}" oninput="minsup.value = this.value">
+          <input type="number" id="minsup" name="minsup" value="{{ '%g'|format(p.minsup) }}" step="any" min="0.001" max="100">
+        </div>
+      </div>
+      <div class="deux">
+        <div class="champ"><label for="taille">Taille min.</label><input type="number" id="taille" name="taille" value="{{ p.taille }}" min="1" max="50"></div>
+        <div class="champ"><label for="cherche">Contient</label><input type="text" id="cherche" name="cherche" value="{{ p.cherche }}" placeholder="Uluwatu"></div>
+      </div>
+      <div class="deux">
+        <div class="champ"><label for="conf">Confiance %</label><input type="number" id="conf" name="conf" value="{{ '%g'|format(p.conf) }}" step="any" min="0" max="100"></div>
+        <div class="champ"><label for="lift">Lift min.</label><input type="number" id="lift" name="lift" value="{{ '%g'|format(p.lift) }}" step="any" min="0"></div>
+      </div>
+      <div class="boutons">
+        <button type="submit" name="vue" value="itemsets">Itemsets</button>
+        <button type="submit" name="vue" value="regles" class="clair">Règles</button>
+      </div>
+    </form>
+
+    <form class="carte" method="post" action="/upload" enctype="multipart/form-data">
+      <details>
+        <summary>Utiliser ma propre base</summary>
+        <p class="petit">Une transaction par ligne, des entiers séparés par des espaces (format SPMF). L'alphabet est un CSV <code>code,nom</code> facultatif.</p>
+        <span class="etiquette">Base</span><input type="file" name="base" accept=".txt,.dat" required>
+        <span class="etiquette">Alphabet</span><input type="file" name="alphabet" accept=".csv">
+        <button type="submit" class="clair" style="width: 100%">Charger</button>
+      </details>
+    </form>
+  </aside>
+
+  <main>
+    <nav class="onglets">
+      <a href="{{ lien(vue='itemsets') }}" class="{{ 'actif' if vue.nom == 'itemsets' }}">Itemsets</a>
+      <a href="{{ lien(vue='regles') }}" class="{{ 'actif' if vue.nom == 'regles' }}">Règles d'association</a>
+      <a href="{{ lien(vue='comparer') }}" class="{{ 'actif' if vue.nom == 'comparer' }}">Comparer les algorithmes</a>
+    </nav>
+
+    {% for e in erreurs %}<div class="erreur">{{ e }}</div>{% endfor %}
+
+    {% if vue.nom in ('itemsets', 'regles') and vue.total is defined %}
+    <section class="carte bloc">
+      <h2>{% if vue.nom == 'itemsets' %}{{ 'Itemsets fermés' if p.algo == 'dcharm' else 'Itemsets fréquents' }}{% else %}Règles d'association{% endif %}</h2>
+      <div class="resume">
+        <div><b>{{ vue.total }}</b><span>{{ 'itemsets fermés' if p.algo == 'dcharm' else 'itemsets fréquents' }}</span></div>
+        <div><b>{{ "%.1f"|format(vue.secs * 1000) }} ms</b><span>temps de {{ algos[p.algo] }}</span></div>
+        <div><b>{{ '%g'|format(p.minsup) }} %</b><span>support minimal</span></div>
+        <div><b>{{ vue.minsup }}</b><span>transactions au minimum</span></div>
+      </div>
+
+      {% if vue.nom == 'itemsets' %}
+      <div class="outils">
+        <span class="petit">{{ vue.nb }} itemsets{% if vue.nb > limite %}, {{ limite }} affichés{% endif %}{% if p.taille > 1 %} · {{ p.taille }} items ou plus{% endif %}{% if p.cherche %} · contenant « {{ p.cherche }} »{% endif %} · <a href="/export.csv?{{ request.query_string.decode() }}">CSV</a></span>
+        <span class="legende"><span class="pastille lieu">lieu</span><span class="pastille continent">continent</span><span class="pastille mode">mode de voyage</span></span>
+      </div>
+      <div class="liste">
+        {% for l in vue.lignes %}
+        <div class="ligne">
+          <span class="rang">{{ loop.index }}</span>
+          <div class="pastilles">{% for nom, cat, info in l.pastilles %}<span class="pastille {{ cat }}" title="{{ info }}">{{ nom }}</span>{% endfor %}</div>
+          <div class="jauge"><span class="fond"><i style="width: {{ (100 * l.support / vue.max)|round(1) }}%"></i></span><em>{{ l.support }} · {{ "%.1f"|format(l.pct) }} %</em></div>
+        </div>
+        {% else %}<p class="vide">Aucun itemset avec ces filtres. Baissez le support minimal ou la taille.</p>{% endfor %}
+      </div>
+      {% elif vue.regles is defined %}
+      <div class="outils">
+        <span class="petit">{{ vue.nb }} règles avec une confiance ≥ {{ '%g'|format(p.conf) }} % et un lift ≥ {{ '%g'|format(p.lift) }}, triées par lift</span>
+        <span class="legende"><span class="pastille lieu">lieu</span><span class="pastille continent">continent</span><span class="pastille mode">mode de voyage</span></span>
+      </div>
+      <div class="liste">
+        <div class="ligne regle entete"><span>Si le séjour contient</span><span></span><span>alors il contient aussi</span><span>Confiance</span><span style="text-align: center">Lift</span></div>
+        {% for r in vue.regles %}
+        <div class="ligne regle">
+          <div class="pastilles">{% for nom, cat, info in r.x %}<span class="pastille {{ cat }}" title="{{ info }}">{{ nom }}</span>{% endfor %}</div>
+          <span class="fleche">→</span>
+          <div class="pastilles">{% for nom, cat, info in r.y %}<span class="pastille {{ cat }}" title="{{ info }}">{{ nom }}</span>{% endfor %}</div>
+          <div class="jauge" title="{{ r.support }} transactions"><span class="fond"><i style="width: {{ r.conf|round(1) }}%"></i></span><em>{{ "%.0f"|format(r.conf) }} %</em></div>
+          <span class="lift {{ 'fort' if r.lift >= 2 else ('moyen' if r.lift >= 1 else 'faible') }}">{{ "%.2f"|format(r.lift) }}</span>
+        </div>
+        {% else %}<p class="vide">Aucune règle. Baissez la confiance ou le lift minimal.</p>{% endfor %}
+      </div>
+      <p class="petit">Confiance : part des séjours contenant la partie gauche qui contiennent aussi la partie droite. Lift supérieur à 1 : les deux vont ensemble plus souvent que par hasard.</p>
+      {% endif %}
+    </section>
+
+    {% elif vue.nom == 'comparer' %}
+    <section class="carte bloc">
+      <h2>Support minimal et temps d'extraction</h2>
+      <form class="form-ligne" method="get" action="/">
+        {% for k in ('base', 'algo', 'minsup', 'taille', 'cherche', 'conf', 'lift') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
+        <input type="hidden" name="vue" value="comparer">
+        <div class="champ"><label for="supports">Supports à tester (%)</label><input type="text" id="supports" name="supports" value="{{ p.supports }}"></div>
+        <button type="submit">Relancer</button>
+      </form>
+      {% if vue.lignes is defined %}
+      <div class="comparaison">
+        <img src="data:image/png;base64,{{ vue.png }}" alt="Temps d'extraction selon le support minimal">
+        <table>
+          <tr><th>Support</th>{% for nom in algos.values() %}<th>{{ nom }}</th>{% endfor %}<th>Fermés</th></tr>
+          {% for l in vue.lignes %}
+          <tr><td>{{ '%g'|format(l.support) }} %</td>
+            {% for id in algos %}<td class="{{ 'meilleur' if id == l.meilleur }}">{{ "%.1f"|format(l[id][0] * 1000) }}</td>{% endfor %}
+            <td>{{ l.dcharm[1] }} / {{ l.declat[1] }}</td></tr>
+          {% endfor %}
+        </table>
+      </div>
+      <p class="petit">Temps en millisecondes, une exécution par point, le plus rapide en vert. Dernière colonne : itemsets fermés / fréquents. Pour des mesures répétées : <code>python bench.py</code>.</p>
+      {% endif %}
+    </section>
+
+    {% else %}
+    <section class="carte accueil">
+      <h2>Par où commencer ?</h2>
+      <p>Réglez les paramètres à gauche, ou partez d'une de ces trois questions.</p>
+      <div class="idees">
+        <a class="idee" href="{{ lien(algo='dcharm', minsup=1.0, taille=3, cherche='', vue='itemsets') }}">
+          <div class="num">01</div><h3>Les circuits les plus fréquents</h3><p>Les combinaisons d'au moins trois lieux, avec dCharm à 1 %.</p></a>
+        <a class="idee" href="{{ lien(algo='dcharm', minsup=1.0, conf=20.0, lift=1.5, taille=1, vue='regles') }}">
+          <div class="num">02</div><h3>Qui va où ?</h3><p>Les règles au lift élevé : profils de voyageurs et lieux associés.</p></a>
+        <a class="idee" href="{{ lien(vue='comparer') }}">
+          <div class="num">03</div><h3>Quel algorithme est le plus rapide ?</h3><p>Les quatre algorithmes sur huit supports, de 20 % à 0,1 %.</p></a>
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</div>
+
+<footer>Zaki et Gouda, <em>Fast Vertical Mining Using Diffsets</em>, KDD 2003</footer>
+</body>
+</html>

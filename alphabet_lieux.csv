@@ -1,0 +1,41 @@
+code,lieu,region,type,id_origine,nb_sejours,support_pct
+1,Kuta Beach - Bali,Bali,Beaches,369,845,13.2
+2,Nusa Dua Beach,Bali,Beaches,481,506,7.9
+3,Sacred Monkey Forest Sanctuary,Bali,Nature & Wildlife Areas,640,3815,59.5
+4,Sanur Beach,Bali,Beaches,650,648,10.1
+5,Seminyak Beach,Bali,Beaches,673,716,11.2
+6,Tanah Lot Temple,Bali,Religious Sites,737,1445,22.5
+7,Tegalalang Rice Terrace,Bali,Points of Interest & Landmarks,748,2849,44.5
+8,Tegenungan Waterfall,Bali,Waterfalls,749,1314,20.5
+9,Uluwatu Temple,Bali,Religious Sites,824,1269,19.8
+10,Waterbom Bali,Bali,Water Parks,841,905,14.1
+11,Balekambang Beach,Malang,Beaches,877,12,0.2
+12,Bromo Tengger Semeru National Park,Malang,National Parks,888,76,1.2
+13,Coban Rondo Waterfall,Malang,Waterfalls,897,24,0.4
+14,Goa Cina Beach,Malang,Beaches,913,16,0.2
+15,Jodipan Colorful Village,Malang,Neighborhoods,920,19,0.3
+16,Khayangan Reflexology & Massage,Malang,Spas,928,3,0.0
+17,Malang City Square,Malang,Points of Interest & Landmarks,937,32,0.5
+18,Mount Semeru Volcano,Malang,Volcanos,947,19,0.3
+19,Museum Malang Tempo Doeloe,Malang,Speciality Museums,949,8,0.1
+20,Sempu Island,Malang,Nature & Wildlife Areas,975,8,0.1
+21,Jomblang Cave,Yogyakarta,Caverns & Caves,1133,6,0.1
+22,Kalibiru National Park,Yogyakarta,National Parks,1137,3,0.0
+23,Malioboro Road,Yogyakarta,Flea & Street Markets,1166,54,0.8
+24,Merapi Volcano,Yogyakarta,Volcanos,1171,60,0.9
+25,Ramayana Ballet at Prambanan,Yogyakarta,Ballets,1220,30,0.5
+26,Ratu Boko Temple,Yogyakarta,Ancient Ruins,1225,6,0.1
+27,Sewu Temple,Yogyakarta,Ancient Ruins,1238,27,0.4
+28,Ullen Sentalu Museum,Yogyakarta,History Museums,1278,18,0.3
+29,Water Castle (Tamansari),Yogyakarta,Points of Interest & Landmarks,1280,14,0.2
+30,Yogyakarta Palace,Yogyakarta,Historic Sites,1297,60,0.9
+31,Continent=Africa,,Contexte,1,156,2.4
+32,Continent=America,,Contexte,2,1000,15.6
+33,Continent=Asia,,Contexte,3,1792,28.0
+34,Continent=Australia & Oceania,,Contexte,4,1664,26.0
+35,Continent=Europe,,Contexte,5,1797,28.0
+36,Mode=Business,,Contexte,1,46,0.7
+37,Mode=Couples,,Contexte,2,2906,45.3
+38,Mode=Family,,Contexte,3,1737,27.1
+39,Mode=Friends,,Contexte,4,1215,19.0
+40,Mode=Solo,,Contexte,5,505,7.9
