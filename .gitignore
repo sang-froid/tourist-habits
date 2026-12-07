@@ -4,3 +4,5 @@ datasets/
 *.local.*
 uploads/
 ~$*
+.vercel/
+.venv/

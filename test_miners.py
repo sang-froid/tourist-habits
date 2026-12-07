@@ -8,6 +8,8 @@ from collections import Counter
 from itertools import combinations
 
 from miners import apriori, dcharm, declat, eclat, read_db, run
+from prediction import chemin, suggestions
+from regles import fermes_et_maximaux
 
 A, C, D, T, W = 1, 2, 3, 4, 5
 PAPER = [frozenset(t) for t in ([A, C, T, W], [C, D, W], [A, C, T, W], [A, C, D, W], [A, C, D, T, W], [C, D, T])]
@@ -40,6 +42,11 @@ class PaperExample(unittest.TestCase):
                                                  ((A, C, W), 4), ((C, D, W), 3), ((A, C, T, W), 3)]}
         self.assertEqual(dcharm(PAPER, 3), expected)
         self.assertEqual(expected, closed_of(brute_force(PAPER, 3)))
+
+    def test_fermes_et_maximaux(self):
+        fermes, maximaux = fermes_et_maximaux(brute_force(PAPER, 3))
+        self.assertEqual(fermes, dcharm(PAPER, 3))
+        self.assertEqual(maximaux, {frozenset([A, C, T, W]): 3, frozenset([C, D, W]): 3})
 
 
 class RandomBases(unittest.TestCase):
@@ -102,6 +109,26 @@ class Run(unittest.TestCase):
             run("fpgrowth", self.path, 0.5)
         with self.assertRaises(ValueError):
             run("apriori", self.path, 0)
+
+
+class Prediction(unittest.TestCase):
+    freq = brute_force(PAPER, 1)
+
+    def test_chemin(self):
+        """Qui a A a toujours C et W : le chemin les propose, avec une confiance de 100 %."""
+        pas = chemin(self.freq, len(PAPER), {A}, [C, D, T, W], etapes=2)
+        self.assertEqual({p["choix"]["item"] for p in pas}, {C, W})
+        self.assertEqual([p["choix"]["confiance"] for p in pas], [1.0, 1.0])
+
+    def test_regle_la_plus_specifique(self):
+        """Avec A et D connus, T ne vient qu'une fois sur deux : la règle {A, D} → T l'emporte sur A → T (3/4)."""
+        t = next(s for s in suggestions(self.freq, len(PAPER), {A, D}, [C, T, W], nb=3) if s["item"] == T)
+        self.assertEqual((t["si"], t["confiance"]), (frozenset({A, D}), 0.5))
+
+    def test_sans_information(self):
+        """Sans rien savoir, on propose le plus fréquent : C est dans les 6 transactions."""
+        s = suggestions(self.freq, len(PAPER), set(), [A, C, D, T, W], nb=1)[0]
+        self.assertEqual((s["item"], s["confiance"], s["si"]), (C, 1.0, frozenset()))
 
 
 if __name__ == "__main__":

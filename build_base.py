@@ -3,6 +3,9 @@
 Une transaction est un séjour : les lieux distincts visités par un touriste, coupés dès que deux
 visites successives sont séparées de plus de MAX_GAP mois, plus son continent (31 à 35) et le mode
 de voyage dominant (36 à 40). Seuls les séjours d'au moins 2 lieux sont gardés.
+
+indonesie_mois.txt reprend les mêmes séjours, ligne pour ligne, avec les lieux groupés par mois
+de visite (groupes séparés par « | ») : c'est le seul ordre chronologique disponible.
 """
 import csv
 import io
@@ -13,6 +16,7 @@ from collections import Counter, defaultdict
 ZIP = "Tourism Dataset.zip"
 BASE = "indonesie_lieux.txt"
 ALPHABET = "alphabet_lieux.csv"
+MOIS = "indonesie_mois.txt"
 MAX_GAP = 1
 # Les AttractionCityId (1, 2, 3) ne correspondent pas aux CityId de City.xlsx : noms repris des adresses.
 VILLES = {"1": "Bali", "2": "Malang", "3": "Yogyakarta"}
@@ -70,12 +74,14 @@ def main():
     for v in visites:
         v["mois"] = int(v["VisitYear"]) * 12 + int(v["VisitMonth"])
 
-    transactions = []
+    transactions, par_mois = [], []
     for s in sejours(visites, key=lambda v: v["UserId"]):
         lieux = sorted({code[v["AttractionId"]] for v in s})
         if len(lieux) >= 2:
             mode = Counter(v["VisitMode"] for v in s).most_common(1)[0][0]
             transactions.append(lieux + [CODE_CONTINENT + int(continent[s[0]["UserId"]]), CODE_MODE + int(mode)])
+            mois = sorted({v["mois"] for v in s})
+            par_mois.append([sorted({code[v["AttractionId"]] for v in s if v["mois"] == m}) for m in mois])
 
     for t in transactions:
         assert all(c <= len(items) for c in t[:-2]) and len(t) >= 4, t
@@ -83,8 +89,10 @@ def main():
 
     n = len(transactions)
     support = Counter(i for t in transactions for i in t)
-    with open(BASE, "w") as f:
+    with open(BASE, "w", newline="\n") as f:
         f.writelines(" ".join(map(str, t)) + "\n" for t in transactions)
+    with open(MOIS, "w", newline="\n") as f:
+        f.writelines(" | ".join(" ".join(map(str, g)) for g in groupes) + "\n" for groupes in par_mois)
     with open(ALPHABET, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["code", "lieu", "region", "type", "id_origine", "nb_sejours", "support_pct"])

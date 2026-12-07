@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{public/**,results/**,rapport/**,docs/**,datasets/**,uploads/**,Tourism*.zip,test_*.py,analyse.py,bench.py,tailles.py,build_base.py,*.md}"
+    }
+  }
+}

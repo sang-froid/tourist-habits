@@ -16,6 +16,21 @@ def expand_closed(closed):
     return freq
 
 
+def fermes_et_maximaux(freq):
+    """Un fréquent est fermé si aucun sur-ensemble direct n'a le même support, maximal s'il n'en a aucun de fréquent."""
+    pas_ferme, pas_maximal = set(), set()
+    for z, s in freq.items():
+        if len(z) < 2:
+            continue
+        for i in z:
+            x = z - {i}
+            pas_maximal.add(x)
+            if freq[x] == s:
+                pas_ferme.add(x)
+    return ({x: s for x, s in freq.items() if x not in pas_ferme},
+            {x: s for x, s in freq.items() if x not in pas_maximal})
+
+
 def association_rules(freq, n, min_conf=0.0, min_lift=0.0):
     rules = []
     for z, sz in freq.items():
