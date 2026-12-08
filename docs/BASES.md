@@ -1,6 +1,6 @@
 # Bases de transactions
 
-Les fichiers de `data/` sont générés par `python build_base.py` à partir de `data/Tourism Dataset.zip`.
+Les fichiers de `data/` sont générés par `python -m scripts.build_base` à partir de `data/Tourism Dataset.zip`.
 
 - **Séjour** : les visites d'un même touriste triées par mois. On ouvre un nouveau séjour dès que deux visites successives sont séparées de plus d'1 mois. Le dataset ne donne que le mois et l'année, jamais le jour.
 - **Transaction** : l'ensemble des lieux distincts d'un séjour. On ne garde que les séjours d'au moins 2 lieux.

@@ -1,6 +1,6 @@
 """Temps d'extraction selon le support minimal : écrit results/<jeu>.csv et results/<jeu>.png.
 
-Usage : python bench.py [JEU ...]
+Usage : python -m scripts.bench [JEU ...]
 Les jeux FIMI se téléchargent dans datasets/ :
   for f in chess mushroom retail T10I4D100K; do curl -sSfLo datasets/$f.dat https://fimi.uantwerpen.be/data/$f.dat; done
 """
@@ -132,7 +132,7 @@ def main(jeux):
     for jeu in jeux:
         path, supports = JEUX[jeu]
         if not os.path.exists(path):
-            print(f"{jeu} : {path} absent, ignoré (voir l'en-tête de bench.py)")
+            print(f"{jeu} : {path} absent, ignoré (voir l'en-tête de scripts/bench.py)")
             continue
         print(f"== {jeu}")
         lignes = mesurer(jeu, path, supports)

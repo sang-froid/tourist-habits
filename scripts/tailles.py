@@ -2,7 +2,7 @@
 import math
 import os
 
-from bench import JEUX
+from scripts.bench import JEUX
 from miners import declat, read_db, vertical
 
 SUPPORTS = {"indonesie": 0.01, "chess": 0.7, "mushroom": 0.2, "retail": 0.005, "T10I4D100K": 0.005}
@@ -49,7 +49,7 @@ if __name__ == "__main__":
     for jeu, s in SUPPORTS.items():
         path = JEUX[jeu][0]
         if not os.path.exists(path):
-            print(f"{jeu} : {path} absent, ignoré (voir l'en-tête de bench.py)")
+            print(f"{jeu} : {path} absent, ignoré (voir l'en-tête de scripts/bench.py)")
             continue
         db = read_db(path)
         minsup = max(1, math.ceil(s * len(db) - 1e-9))

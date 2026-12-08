@@ -12,20 +12,20 @@ Il faut Python 3.10 ou plus.
 pip install -r requirements.txt
 ```
 
-L'interface n'utilise que Flask. Pour `analyse.py` et `bench.py`, il faut aussi installer `matplotlib` et `numpy`.
+L'interface n'utilise que Flask. Pour `scripts/analyse.py` et `scripts/bench.py`, il faut aussi installer `matplotlib` et `numpy`.
 
 ## Utilisation
 
 ```
 python app.py                                          # interface sur http://127.0.0.1:5000
 python miners.py dcharm data/indonesie_lieux.txt 0.01  # extraction en ligne de commande
-python build_base.py                                   # reconstruit la base à partir du zip
-python analyse.py                                      # règles, packages et figures
-python bench.py indonesie                              # temps selon le support
+python -m scripts.build_base                           # reconstruit la base à partir du zip
+python -m scripts.analyse                              # règles, packages et figures
+python -m scripts.bench indonesie                      # temps selon le support
 python -m unittest discover tests -v                   # tests
 ```
 
-Sous Windows, `bench.py` ne coupe pas les exécutions au bout de 60 s, car `SIGALRM` n'existe que sous Linux.
+Sous Windows, `scripts/bench.py` ne coupe pas les exécutions au bout de 60 s, car `SIGALRM` n'existe que sous Linux.
 
 Les jeux FIMI (`chess`, `mushroom`, `retail`, `T10I4D100K`) ne sont pas inclus. Pour les utiliser, placez-les dans `datasets/` : ils apparaissent alors dans le banc d'essai et dans l'interface.
 
@@ -45,11 +45,11 @@ Vous pouvez aussi charger votre propre base au format SPMF, avec « Utiliser ma 
 | Fichier | Rôle |
 |---|---|
 | `miners.py` | Apriori, Eclat, dEclat, dCharm |
-| `build_base.py` | construction des transactions à partir de `data/Tourism Dataset.zip` |
+| `scripts/build_base.py` | construction des transactions à partir de `data/Tourism Dataset.zip` |
 | `data/indonesie_lieux.txt`, `data/alphabet_lieux.csv` | la base (un séjour par ligne) et la signification des codes |
 | `data/indonesie_mois.txt` | les mêmes séjours, lieux groupés par mois |
 | `regles.py`, `parcours.py`, `prediction.py` | règles, arbres de parcours, prédiction |
-| `analyse.py`, `bench.py`, `tailles.py` | analyses et mesures pour le rapport |
+| `scripts/analyse.py`, `scripts/bench.py`, `scripts/tailles.py` | analyses et mesures pour le rapport |
 | `app.py`, `templates/` | l'interface web |
 | `data/photos_lieux.csv`, `public/static/lieux/` | photos des lieux et leurs crédits |
 | `tests/test_miners.py` | tests (force brute, prédiction, `run`) |

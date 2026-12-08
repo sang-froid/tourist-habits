@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
-from build_base import ZIP, read_sheet
+from scripts.build_base import ZIP, read_sheet
 from miners import dcharm, declat, read_db
 from familles import expand_closed
 from regles import association_rules

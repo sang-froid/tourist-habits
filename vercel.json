@@ -2,7 +2,7 @@
   "functions": {
     "app.py": {
       "maxDuration": 60,
-      "excludeFiles": "{public/**,results/**,rapport/**,docs/**,datasets/**,uploads/**,data/Tourism*.zip,tests/**,analyse.py,bench.py,tailles.py,build_base.py,*.md}"
+      "excludeFiles": "{public/**,results/**,rapport/**,docs/**,datasets/**,uploads/**,data/Tourism*.zip,tests/**,scripts/**,*.md}"
     }
   }
 }
