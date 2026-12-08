@@ -4,29 +4,27 @@ import io
 import math
 import os
 import re
-import tempfile
 
-from flask import Flask, Response, redirect, render_template, request, url_for
+from flask import Flask, Response, render_template, request, url_for
 from markupsafe import Markup, escape
 
 import parcours
 import prediction
 from familles import familles
 from graphique import courbe
-from miners import ALGOS, extraire, read_db
+from miners import extraire, read_db
 from regles import association_rules
 from textes import (NOMS, description, etiquette, fmt, lire_chemin, lire_chronologie, lire_combinaisons, lire_itemsets,
                     lire_regles, read_alphabet)
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-# Sur Vercel, seul le dossier temporaire est accessible en écriture : une base chargée y reste le temps de l'instance.
-UPLOADS = os.path.join(tempfile.gettempdir(), "uploads") if os.environ.get("VERCEL") else os.path.join(ICI, "uploads")
+# Sur cette base, les 4 algorithmes donnent les mêmes itemsets ; seule la vue Comparer les met en concurrence.
+ALGO = "dcharm"
 TYPES = {"frequents": "fréquents", "fermes": "fermés", "maximaux": "maximaux"}
 VUES = ("itemsets", "regles", "parcours", "prediction", "items", "comparer")
 PAR_PAGE = 20
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
-app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 _cache = {}
 _evaluations = {}
 app.template_filter("nb")(fmt)
@@ -35,21 +33,6 @@ app.template_filter("nb")(fmt)
 @app.template_filter("gras")
 def gras(texte):
     return Markup(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(texte))))
-
-
-def bases():
-    out = {
-        "indonesie": ("Séjours en Indonésie", "data/indonesie_lieux.txt", "data/alphabet_lieux.csv", "data/indonesie_mois.txt"),
-        "article": ("Exemple de l'article", "data/exemple_article.txt", "data/alphabet_article.csv", None),
-    }
-    for dossier, chemin in (("datasets", os.path.join(ICI, "datasets")), ("uploads", UPLOADS)):
-        if not os.path.isdir(chemin):
-            continue
-        for f in sorted(os.listdir(chemin)):
-            if f.endswith((".txt", ".dat")):
-                alpha = os.path.join(chemin, f.rsplit(".", 1)[0] + ".alphabet.csv")
-                out[f"{dossier}/{f}"] = (f, os.path.join(chemin, f), alpha if os.path.exists(alpha) else None, None)
-    return out
 
 
 def lire_photos():
@@ -61,15 +44,12 @@ def lire_photos():
         return {int(r["code"]): r for r in csv.DictReader(f)}
 
 
-def charger(base_id):
-    _, path, alpha_path, mois_path = bases()[base_id]
-    path = os.path.join(ICI, path)
-    cle = (path, os.path.getmtime(path))
-    if cle not in _cache:
-        alpha = read_alphabet(os.path.join(ICI, alpha_path)) if alpha_path else {}
-        mois = parcours.lire_mois(os.path.join(ICI, mois_path)) if mois_path else None
-        _cache[cle] = (read_db(path), alpha, mois)
-    return _cache[cle]
+def charger():
+    if not _cache:
+        _cache["base"] = (read_db(os.path.join(ICI, "data/indonesie_lieux.txt")),
+                          read_alphabet(os.path.join(ICI, "data/alphabet_lieux.csv")),
+                          parcours.lire_mois(os.path.join(ICI, "data/indonesie_mois.txt")))
+    return _cache["base"]
 
 
 def lire_nombre(valeur, defaut, bas, haut):
@@ -82,19 +62,13 @@ def lire_nombre(valeur, defaut, bas, haut):
 
 def lire_params():
     a = request.args
-    p = {"base": a.get("base", "indonesie"), "algo": a.get("algo", "dcharm"), "vue": a.get("vue", ""),
+    p = {"vue": a.get("vue", ""),
          "cherche": a.get("cherche", "").strip(), "supports": a.get("supports", "20 10 5 2 1 0.5 0.2 0.1"),
          "type": a.get("type", ""), "arbre": a.get("arbre", "combinaisons"), "depart": a.get("depart", ""),
          "page": a.get("page", "1")}
     erreurs = []
-    if p["base"] not in bases():
-        erreurs.append(f"Base inconnue : {p['base']}")
-        p["base"] = "indonesie"
-    if p["algo"] not in ALGOS:
-        erreurs.append(f"Algorithme inconnu : {p['algo']}")
-        p["algo"] = "dcharm"
     if p["type"] not in TYPES:
-        p["type"] = "fermes" if p["algo"] == "dcharm" else "frequents"
+        p["type"] = "fermes"
     if p["arbre"] not in ("combinaisons", "chronologie"):
         p["arbre"] = "combinaisons"
     p["depart"] = int(p["depart"]) if p["depart"].isdigit() else ""
@@ -109,7 +83,7 @@ def lire_params():
 
 
 def lien(p, **changes):
-    q = {k: p[k] for k in ("base", "algo", "minsup", "taille", "cherche", "conf", "lift", "type", "arbre", "depart", "vue")}
+    q = {k: p[k] for k in ("minsup", "taille", "cherche", "conf", "lift", "type", "arbre", "depart", "vue")}
     q.update(changes)
     return url_for("index", **{k: (f"{v:g}" if isinstance(v, float) else v) for k, v in q.items() if v != ""})
 
@@ -137,9 +111,8 @@ def habiller(noeud, alpha, n, depart=None):
 def vue_parcours(p, db, alpha, mois, freq, vue):
     n = len(db)
     nom = lambda i: etiquette(i, alpha)[0]
-    a_lieux = any(etiquette(i, alpha)[1] == "lieu" for i in alpha)
     items = sorted({i for t in db for i in t}, key=lambda i: -freq.get(frozenset([i]), 0))
-    candidats = [i for i in items if etiquette(i, alpha)[1] == "lieu"] if a_lieux else items
+    candidats = [i for i in items if etiquette(i, alpha)[1] == "lieu"]
     vue["choix"] = [(i, etiquette(i, alpha), freq[frozenset([i])]) for i in items if frozenset([i]) in freq]
     vue["chrono_possible"] = mois is not None
 
@@ -150,7 +123,7 @@ def vue_parcours(p, db, alpha, mois, freq, vue):
         paires = parcours.ordre(seqs)
         if depart is not None:
             paires = [q for q in paires if depart in (q["a"], q["b"])]
-        villes = parcours.ordre(seqs, regroupe=region, minimum=5) if a_lieux else []
+        villes = parcours.ordre(seqs, regroupe=region, minimum=5)
         vue["arbre"] = habiller(parcours.arbre_chronologique(seqs), alpha, n, depart)
         vue["depart"] = depart
         vue["paires"] = [dict(q, pa=etiquette(q["a"], alpha), pb=etiquette(q["b"], alpha)) for q in paires[:12]]
@@ -173,7 +146,7 @@ def vue_prediction(p, db, alpha, freq, vue):
     n = len(db)
     items = sorted({i for t in db for i in t})
     cat = {i: etiquette(i, alpha)[1] for i in items}
-    lieux = [i for i in items if cat[i] == "lieu"] or items
+    lieux = [i for i in items if cat[i] == "lieu"]
     a = request.args
     lire = lambda cle, genre: int(a[cle]) if a.get(cle, "").isdigit() and cat.get(int(a[cle])) == genre else None
     if any(k in a for k in ("vus", "continent", "mode", "etapes")):
@@ -201,11 +174,11 @@ def vue_prediction(p, db, alpha, freq, vue):
     vue["regions"] = sorted(regions.items(), key=lambda kv: -len(kv[1]))
     vue["lecture"] = lire_chemin(pas, connu, cat, lambda i: etiquette(i, alpha)[0])
 
-    cle = (p["base"], p["algo"], p["minsup"])
+    cle = p["minsup"]
     if cle not in _evaluations:
         train = [t for k, t in enumerate(db) if k % 5]
-        found, _, _ = extraire(train, p["algo"], p["minsup"] / 100)
-        freq_train = familles(found, p["algo"]).get("frequents")
+        found, _, _ = extraire(train, ALGO, p["minsup"] / 100)
+        freq_train = familles(found, ALGO).get("frequents")
         _evaluations[cle] = prediction.evaluer(freq_train, len(train), db[::5], lieux) if freq_train else None
     vue["evaluation"] = _evaluations[cle]
 
@@ -231,16 +204,15 @@ def vue_items(db, alpha, vue):
 @app.route("/")
 def index():
     p, erreurs = lire_params()
-    db, alpha, mois = charger(p["base"])
+    db, alpha, mois = charger()
     n = len(db)
     nom = lambda i: etiquette(i, alpha)[0]
-    infos = {"n": n, "nb_items": len({i for t in db for i in t}), "longueur": sum(map(len, db)) / n if n else 0,
-             "nom": bases()[p["base"]][0]}
+    infos = {"n": n, "nb_items": len({i for t in db for i in t}), "longueur": sum(map(len, db)) / n}
     vue = {"nom": p["vue"] if p["vue"] in VUES else ""}
 
     if vue["nom"] in ("itemsets", "regles", "parcours", "prediction") and not erreurs:
-        found, minsup, secs = extraire(db, p["algo"], p["minsup"] / 100)
-        fam = familles(found, p["algo"])
+        found, minsup, secs = extraire(db, ALGO, p["minsup"] / 100)
+        fam = familles(found, ALGO)
         vue.update(minsup=minsup, secs=secs, total=len(found), familles={k: len(v) for k, v in fam.items()})
         freq = fam.get("frequents")
         if vue["nom"] == "itemsets":
@@ -276,7 +248,7 @@ def index():
     if vue["nom"] == "items":
         vue_items(db, alpha, vue)
 
-    photos = lire_photos() if p["base"] == "indonesie" else {}
+    photos = lire_photos()
     if not vue["nom"] and photos:
         support = {i: sum(1 for t in db if i in t) for i in photos}
         vue["vitrine"] = [{"code": i, "nom": nom(i), "description": description(i, alpha), "pct": 100 * support[i] / n}
@@ -291,7 +263,7 @@ def index():
         except ValueError:
             erreurs.append("Supports invalides : des pourcentages séparés par des espaces, par exemple 10 5 1.")
 
-    return render_template("index.html", p=p, bases=bases(), algos=NOMS, types=TYPES, infos=infos, vue=vue,
+    return render_template("index.html", p=p, algo=ALGO, algos=NOMS, types=TYPES, infos=infos, vue=vue,
                            erreurs=erreurs, lien=lambda **kw: lien(p, **kw), photos=photos)
 
 
@@ -305,41 +277,18 @@ def export():
     p, erreurs = lire_params()
     if erreurs:
         return Response("\n".join(erreurs), status=400, mimetype="text/plain")
-    db, alpha, _ = charger(p["base"])
-    found, _, _ = extraire(db, p["algo"], p["minsup"] / 100)
-    choisis = familles(found, p["algo"]).get(p["type"], found)
+    db, alpha, _ = charger()
+    found, _, _ = extraire(db, ALGO, p["minsup"] / 100)
+    choisis = familles(found, ALGO).get(p["type"], found)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["itemset", "codes", "taille", "support", "support_pct"])
     for x, s in sorted(choisis.items(), key=lambda kv: (-kv[1], sorted(kv[0]))):
         noms = [etiquette(i, alpha)[0] for i in sorted(x)]
         w.writerow([" + ".join(noms), " ".join(map(str, sorted(x))), len(x), s, f"{100 * s / len(db):.2f}"])
-    nom = f"{p['algo']}_{p['type']}_{p['minsup']:g}pct.csv"
+    nom = f"{ALGO}_{p['type']}_{p['minsup']:g}pct.csv"
     return Response("﻿" + buf.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": f"attachment; filename={nom}"})
-
-
-@app.route("/upload", methods=["POST"])
-def upload():
-    f = request.files.get("base")
-    if not f or not f.filename:
-        return redirect(url_for("index"))
-    nom = re.sub(r"[^A-Za-z0-9_.-]", "_", os.path.basename(f.filename))
-    if not nom.endswith((".txt", ".dat")):
-        nom += ".txt"
-    contenu = f.read().decode("utf-8", errors="replace")
-    for k, ligne in enumerate(contenu.splitlines(), 1):
-        if ligne.strip() and ligne[0] not in "#%@" and not all(x.isdigit() for x in ligne.split()):
-            return Response(f"Ligne {k} invalide (attendu : des entiers séparés par des espaces)\n{ligne}",
-                            status=400, mimetype="text/plain; charset=utf-8")
-    os.makedirs(UPLOADS, exist_ok=True)
-    with open(os.path.join(UPLOADS, nom), "w", encoding="utf-8") as out:
-        out.write(contenu)
-    a = request.files.get("alphabet")
-    if a and a.filename:
-        a.save(os.path.join(UPLOADS, nom.rsplit(".", 1)[0] + ".alphabet.csv"))
-    _cache.clear()
-    return redirect(url_for("index", base=f"uploads/{nom}"))
 
 
 if __name__ == "__main__":

@@ -27,18 +27,18 @@ python -m unittest discover tests -v                   # tests
 
 Sous Windows, `scripts/bench.py` ne coupe pas les exécutions au bout de 60 s, car `SIGALRM` n'existe que sous Linux.
 
-Les jeux FIMI (`chess`, `mushroom`, `retail`, `T10I4D100K`) ne sont pas inclus. Pour les utiliser, placez-les dans `datasets/` : ils apparaissent alors dans le banc d'essai et dans l'interface.
+Les jeux FIMI (`chess`, `mushroom`, `retail`, `T10I4D100K`) ne sont pas inclus. Pour les utiliser, placez-les dans `datasets/` : `scripts/bench.py` les mesure alors.
 
 ## L'interface
+
+Elle porte sur la base Indonésie et utilise dCharm. Sur cette base, les 4 algorithmes trouvent les mêmes itemsets ; seule la vue Comparer les met en concurrence.
 
 - **Itemsets :** itemsets fréquents, fermés ou maximaux, avec un filtre sur la taille et le contenu.
 - **Règles :** règles d'association, filtrées par confiance et par lift.
 - **Parcours :** ce qui accompagne un lieu ou un profil, puis l'ordre des visites mois par mois.
 - **Prédiction :** les prochains lieux probables d'un touriste, à partir de son profil et des lieux déjà vus. La page indique aussi le taux de réussite, mesuré sur 20 % des séjours mis de côté.
 - **Les items :** ce que représente chaque code de la base.
-- **Comparer :** le temps de chaque algorithme selon le support minimal.
-
-Vous pouvez aussi charger votre propre base au format SPMF, avec « Utiliser ma propre base ».
+- **Comparer :** le temps d'Apriori, Eclat, dEclat et dCharm selon le support minimal.
 
 ## Fichiers
 

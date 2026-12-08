@@ -54,12 +54,6 @@
   .segment .avec-unite { display: flex; align-items: baseline; gap: 4px; color: var(--gris); }
   .segment.court { flex: .6; }
   .recherche button { border-radius: 999px; padding: 0 24px; margin-left: 6px; }
-  .sous-recherche { display: flex; justify-content: flex-end; margin-top: 8px; }
-  .sous-recherche summary { font-size: 13px; color: var(--gris); text-decoration: underline; cursor: pointer; list-style: none; }
-  .sous-recherche details[open] { width: 100%; }
-  .televerser { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; background: var(--doux); border-radius: 12px; padding: 14px 16px; margin-top: 8px; }
-  .televerser p { flex-basis: 100%; margin: 0; }
-  .televerser label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
 
   button { font: inherit; font-weight: 700; border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer; background: var(--accent); color: #fff; }
   button:hover { background: #0c5f59; }
@@ -282,19 +276,6 @@
 
 {% set recherche %}
 <form class="recherche" method="get" action="/">
-  <div class="segment">
-    <label for="base">Base</label>
-    <select id="base" name="base" onchange="this.form.submit()">
-      {% for id, b in bases.items() %}<option value="{{ id }}" {% if id == p.base %}selected{% endif %}>{{ b[0] }}</option>{% endfor %}
-    </select>
-  </div>
-  <div class="segment">
-    <label for="algo">Algorithme</label>
-    <select id="algo" name="algo">
-      {% set details = {"apriori": "largeur", "eclat": "tidsets", "declat": "diffsets", "dcharm": "fermés"} %}
-      {% for id, nom in algos.items() %}<option value="{{ id }}" {% if id == p.algo %}selected{% endif %}>{{ nom }} · {{ details[id] }}</option>{% endfor %}
-    </select>
-  </div>
   <div class="segment court">
     <label for="minsup">Support minimal</label>
     <span class="avec-unite"><input type="number" id="minsup" name="minsup" value="{{ '%g'|format(p.minsup) }}" step="any" min="0.001" max="100">%</span>
@@ -314,22 +295,11 @@
   {% if vue.selection is defined %}{% for k in ('continent', 'mode', 'etapes') if vue.selection[k] %}<input type="hidden" name="{{ k }}" value="{{ vue.selection[k] }}">{% endfor %}{% for v in vue.selection.vus %}<input type="hidden" name="vus" value="{{ v }}">{% endfor %}{% endif %}
   <button type="submit" name="vue" value="{{ vue.nom if vue.nom in ('itemsets', 'regles', 'parcours', 'prediction') else 'itemsets' }}">{{ 'Explorer' if not vue.nom else 'Relancer' }}</button>
 </form>
-<div class="sous-recherche">
-  <details>
-    <summary>Utiliser ma propre base</summary>
-    <form class="televerser" method="post" action="/upload" enctype="multipart/form-data">
-      <p class="petit">Une transaction par ligne, des entiers séparés par des espaces (format SPMF). L'alphabet est un CSV <code>code,nom</code> facultatif.</p>
-      <div><label for="fichier-base">Base</label><input id="fichier-base" type="file" name="base" accept=".txt,.dat" required></div>
-      <div><label for="fichier-alphabet">Alphabet</label><input id="fichier-alphabet" type="file" name="alphabet" accept=".csv"></div>
-      <button type="submit">Charger</button>
-    </form>
-  </details>
-</div>
 {% endset %}
 
 {% if vue.nom %}
 <div class="conteneur titre-page">
-  <div class="fil"><a href="{{ lien(vue='', page='') }}">Accueil</a> › {{ titres[vue.nom][0] }} · {{ infos.nom }}, {{ infos.n|nb }} transactions</div>
+  <div class="fil"><a href="{{ lien(vue='', page='') }}">Accueil</a> › {{ titres[vue.nom][0] }} · {{ infos.n|nb }} séjours en Indonésie</div>
   <h1>{{ titres[vue.nom][0] }}</h1>
   <p>{{ titres[vue.nom][1] }}</p>
 </div>
@@ -339,7 +309,7 @@
   <div class="une" style="background-image: url('{{ url_for('static', filename='lieux/6.jpg') }}')">
     <div>
       <h1>Où vont les touristes en Indonésie, et avec qui&nbsp;?</h1>
-      <p>{{ infos.n|nb }} séjours à Bali, Malang et Yogyakarta, fouillés avec Apriori, Eclat, dEclat et dCharm.</p>
+      <p>{{ infos.n|nb }} séjours à Bali, Malang et Yogyakarta, fouillés avec dCharm.</p>
     </div>
     <small>Tanah Lot · photo Jakub Hałun, CC BY-SA 4.0</small>
   </div>
@@ -354,8 +324,8 @@
     {% if vue.nom in ('itemsets', 'regles') and vue.total is defined %}
     <section>
       <div class="chiffres">
-        <div><b>{{ vue.total|nb }}</b><span>itemsets {{ 'fermés' if p.algo == 'dcharm' else 'fréquents' }} trouvés</span></div>
-        <div><b>{{ (vue.secs * 1000)|nb(1) }} ms</b><span>temps de {{ algos[p.algo] }}</span></div>
+        <div><b>{{ vue.total|nb }}</b><span>itemsets fermés trouvés</span></div>
+        <div><b>{{ (vue.secs * 1000)|nb(1) }} ms</b><span>temps de {{ algos[algo] }}</span></div>
         <div><b>{{ p.minsup|nb(None) }} %</b><span>support minimal</span></div>
         <div><b>{{ vue.minsup|nb }}</b><span>transactions au minimum</span></div>
         {% if vue.nom == 'regles' %}<div><b>{{ vue.nb|nb }}</b><span>règles retenues</span></div>{% endif %}
@@ -416,10 +386,10 @@
       {% if vue.erreur %}<p class="vide">{{ vue.erreur }}</p>{% elif vue.arbre %}
       <p class="petit">
         {% if chrono %}Chaque niveau est un mois du séjour : ce qui a été visité le premier mois, puis le suivant. Le pourcentage est la part des séjours du niveau au-dessus.
-        {% else %}Chaque niveau ajoute le lieu le plus souvent visité en plus. Le pourcentage est la part des transactions du niveau au-dessus ; le lift compare à la moyenne de la base. Itemsets fréquents de {{ algos[p.algo] }} à {{ p.minsup|nb(None) }} %.{% endif %}
+        {% else %}Chaque niveau ajoute le lieu le plus souvent visité en plus. Le pourcentage est la part des transactions du niveau au-dessus ; le lift compare à la moyenne de la base. Itemsets fréquents de {{ algos[algo] }} à {{ p.minsup|nb(None) }} %.{% endif %}
       </p>
       <form class="choix-depart" method="get" action="/">
-        {% for k in ('base', 'algo', 'minsup', 'taille', 'conf', 'lift', 'arbre') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
+        {% for k in ('minsup', 'taille', 'conf', 'lift', 'arbre') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
         <input type="hidden" name="vue" value="parcours">
         <div class="champ">
           <label for="depart">{{ 'Séjours passant par' if chrono else 'Point de départ' }}</label>
@@ -498,7 +468,7 @@
     <section>
       {% if vue.pas is defined %}
       <form class="profil" method="get" action="/">
-        {% for k in ('base', 'algo', 'minsup') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
+        {% for k in ('minsup',) %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
         <input type="hidden" name="vue" value="prediction">
         <div class="profil-haut">
           {% for genre, titre in [('continent', "Continent d'origine"), ('mode', 'Mode de voyage')] if vue.options[genre] %}
@@ -521,7 +491,7 @@
 
       {{ lecture(vue.lecture, 'Interprétation') }}
 
-      <div class="entete-section"><div><h2>Chemin prévu</h2><p>Règles « ce que l'on sait → lieu » tirées des itemsets de {{ algos[p.algo] }} à {{ p.minsup|nb(None) }} %.</p></div></div>
+      <div class="entete-section"><div><h2>Chemin prévu</h2><p>Règles « ce que l'on sait → lieu » tirées des itemsets de {{ algos[algo] }} à {{ p.minsup|nb(None) }} %.</p></div></div>
       <div class="trajet">
         <div class="etape depart"><b>Départ</b>{% if vue.depart %}{{ pastilles(vue.depart) }}{% else %}<span class="petit">Touriste sans information</span>{% endif %}</div>
         {% for e in vue.pas %}
@@ -543,7 +513,7 @@
       <p class="petit">Les règles sont extraites sur 80 % des séjours. Sur les {{ ev.essais|nb }} séjours restants, on cache un lieu visité et on demande de le retrouver à partir du reste du séjour.</p>
       <table class="gauche">
         <tr><th>Méthode</th><th>Bon lieu en 1re proposition</th><th>Parmi les {{ ev.nb }} premières</th></tr>
-        {% for titre, taux in [("Règles d'association (" ~ algos[p.algo] ~ ")", ev.regles), ('Popularité seule', ev.popularite)] %}
+        {% for titre, taux in [("Règles d'association (" ~ algos[algo] ~ ")", ev.regles), ('Popularité seule', ev.popularite)] %}
         <tr><td>{{ titre }}</td>{% for t in taux %}<td style="width: 34%"><div class="jauge"><span class="fond"><i style="width: {{ t|round(1) }}%"></i></span><em>{{ t|nb(1) }} %</em></div></td>{% endfor %}</tr>
         {% endfor %}
       </table>
@@ -587,7 +557,7 @@
     {% elif vue.nom == 'comparer' %}
     <section>
       <form class="form-ligne" method="get" action="/">
-        {% for k in ('base', 'algo', 'minsup', 'taille', 'cherche', 'conf', 'lift') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
+        {% for k in ('minsup', 'taille', 'cherche', 'conf', 'lift') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
         <input type="hidden" name="vue" value="comparer">
         <div class="champ"><label for="supports">Supports à tester (%)</label><input class="simple" type="text" id="supports" name="supports" value="{{ p.supports }}"></div>
         <button type="submit">Relancer</button>
@@ -640,9 +610,9 @@
     <section>
       <div class="entete-section"><div><h2>Explorer les résultats</h2><p>Chaque page part des mêmes itemsets, extraits selon la recherche ci-dessus.</p></div></div>
       {% set raccourcis = [
-        (lien(algo='dcharm', minsup=1.0, taille=3, cherche='', vue='itemsets'), 7, 'Circuits fréquents', "Les combinaisons d'au moins trois lieux, avec dCharm à 1 %."),
-        (lien(algo='dcharm', minsup=1.0, conf=20.0, lift=1.5, taille=1, vue='regles'), 10, 'Qui va où ?', 'Les règles au lift élevé : profils de voyageurs et lieux associés.'),
-        (lien(algo='dcharm', minsup=0.5, vue='parcours', arbre='combinaisons', depart=''), 3, 'Parcours', "Ce qui accompagne un lieu, puis l'ordre des visites mois par mois."),
+        (lien(minsup=1.0, taille=3, cherche='', vue='itemsets'), 7, 'Circuits fréquents', "Les combinaisons d'au moins trois lieux, avec dCharm à 1 %."),
+        (lien(minsup=1.0, conf=20.0, lift=1.5, taille=1, vue='regles'), 10, 'Qui va où ?', 'Les règles au lift élevé : profils de voyageurs et lieux associés.'),
+        (lien(minsup=0.5, vue='parcours', arbre='combinaisons', depart=''), 3, 'Parcours', "Ce qui accompagne un lieu, puis l'ordre des visites mois par mois."),
         (lien(vue='items', page=''), 9, 'Les items', 'Ce que contient une transaction : lieux, continent, mode de voyage.'),
         (lien(vue='comparer', page=''), 25, 'Comparer les algorithmes', 'Apriori, Eclat, dEclat et dCharm sur huit supports, de 20 % à 0,1 %.'),
         ('/credits', 12, 'Crédits photos', 'Les photos viennent de Wikimedia Commons, sous licence libre.')] %}

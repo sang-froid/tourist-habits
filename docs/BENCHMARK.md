@@ -122,7 +122,7 @@ La figure `indonesie.png` correspond à la base actuelle, la v2. La v1 vient de 
 - **Tous les itemsets fréquents sont fermés** (100 % en v1 ; en v2, tous sauf 2 à 0,1 %, soit 1 734 sur 1 736). Sur cette base, dCharm renvoie donc la même chose que les autres algorithmes. Le choisir, comme le propose la modélisation (tâche 3), ne coûte rien, mais ne réduit pas le nombre de motifs à interpréter.
 - **La v2 trouve 2 à 8 fois plus de motifs que la v1** au même support, grâce aux items de contexte (continent, mode de voyage) et aux itinéraires entre villes. Elle reste sous les 40 ms. L'interprétation de ces motifs relève de la tâche 5.
 
-**Conséquence pour l'interface (tâche 6).** Sur la base Indonésie, tous les algorithmes répondent instantanément, jusqu'à 0,1 % de support. L'interface peut donc proposer les 4 algorithmes et n'importe quel support sans risque d'attente.
+**Conséquence pour l'interface (tâche 6).** Sur la base Indonésie, tous les algorithmes répondent instantanément, jusqu'à 0,1 % de support. L'interface utilise donc dCharm, à n'importe quel support, sans risque d'attente ; sa vue Comparer mesure les 4 algorithmes.
 
 ## 6. Synthèse
 

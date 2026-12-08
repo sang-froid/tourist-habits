@@ -2,7 +2,6 @@ __pycache__/
 datasets/
 # Notes personnelles, non versionnées
 *.local.*
-uploads/
 ~$*
 .vercel/
 .venv/
