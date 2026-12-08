@@ -1,4 +1,4 @@
-"""Temps d'extraction selon le support minimal : écrit results/<jeu>.csv et results/<jeu>.png.
+"""Temps d'extraction selon le support minimal : écrit results/bench/<jeu>.csv et results/bench/<jeu>.png.
 
 Usage : python -m scripts.bench [JEU ...]
 Les jeux FIMI se téléchargent dans datasets/ :
@@ -128,7 +128,7 @@ def tracer(jeu, lignes, png):
 def main(jeux):
     if ALARME:
         signal.signal(signal.SIGALRM, _trop_long)
-    os.makedirs("results", exist_ok=True)
+    os.makedirs("results/bench", exist_ok=True)
     for jeu in jeux:
         path, supports = JEUX[jeu]
         if not os.path.exists(path):
@@ -138,11 +138,11 @@ def main(jeux):
         lignes = mesurer(jeu, path, supports)
         if not lignes:
             continue
-        with open(f"results/{jeu}.csv", "w", newline="") as f:
+        with open(f"results/bench/{jeu}.csv", "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(lignes[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(lignes)
-        tracer(jeu, lignes, f"results/{jeu}.png")
+        tracer(jeu, lignes, f"results/bench/{jeu}.png")
 
 
 if __name__ == "__main__":

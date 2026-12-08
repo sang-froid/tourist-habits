@@ -21,7 +21,7 @@ Cette base contient **19 itemsets fréquents**, dont **7 fermés** (voir dCharm)
 | Le plus rapide sur | aucun jeu à bas support | données creuses | données denses | données denses et redondantes |
 | Point faible | relit la base à chaque niveau | tidsets énormes sur données denses | diffsets énormes sur données creuses | test de subsomption coûteux |
 
-Les mesures sont dans `results/RAPPORT.md`.
+Les mesures sont dans [`BENCHMARK.md`](BENCHMARK.md).
 
 ## Apriori (Agrawal et Srikant, 1994)
 

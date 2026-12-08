@@ -54,5 +54,7 @@ Vous pouvez aussi charger votre propre base au format SPMF, avec « Utiliser ma 
 | `data/photos_lieux.csv`, `public/static/lieux/` | photos des lieux et leurs crédits |
 | `tests/test_miners.py` | tests (force brute, prédiction, `run`) |
 | `docs/ALGORITHMES.md` | exemple déroulé pas à pas |
-| `results/` | courbes, tableaux et captures de l'interface |
-| `rapport/` | le rapport (docx et pdf) |
+| `docs/BASES.md` | construction des deux versions de la base |
+| `docs/BENCHMARK.md` | analyse des mesures de temps |
+| `results/` | sorties des scripts, régénérables : `bench/` (temps) et `analyse/` (règles, packages, figures) |
+| `rapport/` | le rapport (docx et pdf) et ses images, dont les captures de l'interface |

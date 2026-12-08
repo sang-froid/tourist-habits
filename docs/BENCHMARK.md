@@ -18,7 +18,7 @@ Ces résultats rejoignent l'article de Zaki et Gouda (2003) : les diffsets ne so
 | Supports | Du plus grand au plus petit, pour chaque jeu. Si une exécution dépasse **60 s**, l'algorithme est arrêté et n'est plus testé aux supports plus bas. |
 | Vérification | À chaque support, Apriori, Eclat et dEclat doivent trouver le même nombre d'itemsets (un `assert` dans `scripts/bench.py`). `tests/test_miners.py` compare chaque algorithme à une force brute (16 tests en tout, avec ceux de `run` et de la prédiction). |
 | Machine | Intel Core i5-13420H, 7 Go de RAM sous WSL2, Python 3.12.3, un seul cœur. |
-| Reproduire | `python -m scripts.bench` écrit un CSV (les chiffres) et un PNG (les courbes) par jeu dans ce dossier. `python -m scripts.tailles` affiche le tableau des tailles du §3 (sur la base actuelle, la v2 ; les chiffres v1 viennent de la version précédente de `scripts/build_base.py`). |
+| Reproduire | `python -m scripts.bench` écrit un CSV (les chiffres) et un PNG (les courbes) par jeu dans `results/bench/`. `python -m scripts.tailles` affiche le tableau des tailles du §3 (sur la base actuelle, la v2 ; les chiffres v1 viennent de la version précédente de `scripts/build_base.py`). |
 
 **Lire les figures.** L'axe horizontal est le support minimal, décroissant de gauche à droite : plus on va à droite, plus il y a de motifs à trouver. L'axe vertical est le temps, en échelle logarithmique : chaque graduation multiplie le temps par 2 ou par 2,5.
 
@@ -76,8 +76,8 @@ Notre dEclat passe aux diffsets dès les 2-itemsets sur tous les jeux. Sur Retai
 
 ### Données denses : Chess et Mushroom
 
-![Chess](chess.png)
-![Mushroom](mushroom.png)
+![Chess](../results/bench/chess.png)
+![Mushroom](../results/bench/mushroom.png)
 
 - **Apriori est de loin le plus lent.** Il est 8 à 17 fois plus lent qu'Eclat sur Chess, et 6 à 22 fois sur Mushroom, et l'écart grandit quand le support baisse. Il dépasse 60 s à Chess 65 % et à Mushroom 15 %, c'est pourquoi sa courbe s'arrête plus tôt. À chaque niveau, il génère des candidats puis relit toute la base pour les compter. Sur Chess, une transaction a 37 items et contient donc un très grand nombre de candidats.
 - **dEclat est le plus rapide pour les itemsets fréquents.** Il est 3,6 fois plus rapide qu'Eclat à Chess 90 % et 17,5 fois à Chess 70 % ; sur Mushroom, de 1,7 fois à 50 % à 10 fois à 20 %. L'écart grandit quand le support baisse, car il y a alors plus de motifs longs, et c'est sur eux que les diffsets sont les plus petits. À Mushroom 10 %, l'écart retombe à 5,5 fois. La cause a été vérifiée : c'est le ramasse-miettes de Python (le module `gc`), qui parcourt régulièrement tous les objets en mémoire pour libérer ceux qui ne servent plus. Avec 574 431 itemsets stockés par l'exécution elle-même, ses passages coûtent environ 1 s, autant à Eclat qu'à dEclat, ce qui pèse surtout sur le petit temps de dEclat. Nettoyer la mémoire avant chaque mesure n'y change rien. Lors d'une mesure séparée, répétée deux fois, couper le ramasse-miettes a fait passer dEclat de 1,9–2,3 s à 0,93 s, et l'écart avec Eclat est remonté à 9 fois.
@@ -89,8 +89,8 @@ Notre dEclat passe aux diffsets dès les 2-itemsets sur tous les jeux. Sur Retai
 
 ### Données creuses : Retail et T10I4D100K
 
-![Retail](retail.png)
-![T10I4D100K](T10I4D100K.png)
+![Retail](../results/bench/retail.png)
+![T10I4D100K](../results/bench/T10I4D100K.png)
 
 - **Eclat est le plus rapide dès que le support baisse.** dEclat est 1,1 à 1,5 fois plus lent qu'Eclat sur Retail à partir de 1 %, et 1,7 à 2,1 fois sur T10I4D100K à partir de 2 %. Au-dessus, les 3 algorithmes verticaux font jeu égal. La raison est celle du §3 : les diffsets sont 16 à 36 fois plus gros que les tidsets.
 - **dCharm coûte autant que dEclat.** Il en reprend le parcours, et presque tous les itemsets fréquents sont fermés (97 à 100 %). La recherche des fermés ne réduit donc pas la sortie.
@@ -102,7 +102,7 @@ Notre dEclat passe aux diffsets dès les 2-itemsets sur tous les jeux. Sur Retai
 
 ## 5. La base Indonésie
 
-![Indonésie](indonesie.png)
+![Indonésie](../results/bench/indonesie.png)
 
 La figure `indonesie.png` correspond à la base actuelle, la v2. La v1 vient de la version précédente de `scripts/build_base.py` (voir `docs/BASES.md`). Le tableau ci-dessous donne les chiffres des deux versions.
 
