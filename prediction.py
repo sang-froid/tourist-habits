@@ -6,11 +6,18 @@ from parcours import fmt
 
 def sous_ensembles(freq, connu):
     """Les sous-ensembles fréquents de ce que l'on sait du touriste, l'ensemble vide compris."""
-    items = sorted(connu)
+    items = [i for i in sorted(connu) if frozenset([i]) in freq]
     out = [frozenset()]
-    for k in range(1, len(items) + 1):
-        out += [x for x in map(frozenset, combinations(items, k)) if x in freq]
-    return out
+    if not items:
+        return out
+    if len(items) <= 12 and (1 << len(items)) <= len(freq):
+        for k in range(1, len(items) + 1):
+            out += [x for x in map(frozenset, combinations(items, k)) if x in freq]
+        return out
+    connu_fs = frozenset(items)
+    trouves = [x for x in freq if x and x <= connu_fs]
+    trouves.sort(key=lambda x: (len(x), sorted(x)))
+    return out + trouves
 
 
 def suggestions(freq, n, connu, candidats, nb=3):
@@ -57,7 +64,8 @@ def evaluer(freq, n, test, candidats, nb=3):
 
     Comparaison avec la popularité seule : proposer les lieux les plus visités pas encore vus."""
     candidats = set(candidats)
-    populaires = sorted(candidats, key=lambda i: -freq.get(frozenset([i]), 0))
+    freq_candidats = [c for c in candidats if frozenset([c]) in freq]
+    populaires = sorted(freq_candidats, key=lambda i: -freq[frozenset([i])])
     essais, regles, popularite = 0, [0, 0], [0, 0]
     for k, t in enumerate(test):
         lieux = sorted(i for i in t if i in candidats)
@@ -65,7 +73,7 @@ def evaluer(freq, n, test, candidats, nb=3):
             continue
         cache = lieux[k % len(lieux)]
         connu = set(t) - {cache}
-        for compte, prevus in ((regles, [s["item"] for s in suggestions(freq, n, connu, candidats, nb)]),
+        for compte, prevus in ((regles, [s["item"] for s in suggestions(freq, n, connu, freq_candidats, nb)]),
                                (popularite, [i for i in populaires if i not in connu][:nb])):
             compte[0] += prevus[:1] == [cache]
             compte[1] += cache in prevus

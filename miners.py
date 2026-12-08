@@ -30,18 +30,29 @@ def apriori(db, minsup):
     level = {(i,): s for i, s in counts.items() if s >= minsup}
     out = {}
     k = 1
+    txs = db
     while level:
         out.update((frozenset(x), s) for x, s in level.items())
         cands = _apriori_gen(sorted(level))
         k += 1
+        if not cands:
+            break
+        actifs = {i for x in cands for i in x}
+        suiv = []
         counts = Counter()
-        for t in db if cands else ():
+        for t in txs:
             if len(t) < k:
                 continue
-            if math.comb(len(t), k) <= len(cands):
-                counts.update(c for c in combinations(sorted(t), k) if c in cands)
+            tf = tuple(sorted(i for i in t if i in actifs))
+            if len(tf) < k:
+                continue
+            suiv.append(tf)
+            if math.comb(len(tf), k) <= len(cands):
+                counts.update(c for c in combinations(tf, k) if c in cands)
             else:
-                counts.update(c for c in cands if t.issuperset(c))
+                tset = frozenset(tf)
+                counts.update(c for c in cands if tset.issuperset(c))
+        txs = suiv
         level = {c: s for c, s in counts.items() if s >= minsup}
     return out
 

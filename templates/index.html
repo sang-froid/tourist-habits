@@ -284,7 +284,7 @@
 <form class="recherche" method="get" action="/">
   <div class="segment">
     <label for="base">Base</label>
-    <select id="base" name="base" onchange="this.form.submit()">
+    <select id="base" name="base" data-defauts='{{ defauts|tojson }}' onchange="var d = JSON.parse(this.dataset.defauts)[this.value]; if (d && this.form.minsup) this.form.minsup.value = d[0]; this.form.submit()">
       {% for id, b in bases.items() %}<option value="{{ id }}" {% if id == p.base %}selected{% endif %}>{{ b[0] }}</option>{% endfor %}
     </select>
   </div>
@@ -562,7 +562,7 @@
         <span style="display: inline-flex; margin-left: 4px; vertical-align: middle">{{ pastilles(vue.exemple) }}</span>
       </div>
       {% for titre, lignes in vue.groupes %}
-      <h3 class="groupe">{{ titre }} <span class="petit">({{ lignes|length }})</span></h3>
+      <h3 class="groupe">{{ titre }} <span class="petit">({{ vue.items_total|nb if vue.items_total is defined else lignes|length }})</span></h3>
       <table class="gauche">
         <tr>{% if photos and titre == 'Lieux visités' %}<th></th>{% endif %}<th>Code</th><th>Item</th><th>Signification</th><th class="n">Support</th></tr>
         {% for l in lignes %}
@@ -574,6 +574,7 @@
         {% endfor %}
       </table>
       {% endfor %}
+      {% if vue.items_total is defined %}{{ pagination('Items') }}{% endif %}
       <h3 class="groupe">Comment lire les résultats</h3>
       <dl class="glossaire">
         <dt>Support</dt><dd>Nombre de transactions qui contiennent l'itemset. Un itemset est fréquent si son support atteint le support minimal.</dd>
@@ -609,11 +610,11 @@
         <tr><th>Support</th>{% for nom in algos.values() %}<th>{{ nom }} (ms)</th>{% endfor %}<th>Fermés / fréquents</th></tr>
         {% for l in vue.lignes %}
         <tr><td>{{ l.support|nb(None) }} %</td>
-          {% for id in algos %}<td class="{{ 'meilleur' if id == l.meilleur }}">{{ (l[id][0] * 1000)|nb(1) }}</td>{% endfor %}
-          <td>{{ l.dcharm[1]|nb }} / {{ l.declat[1]|nb }}</td></tr>
+          {% for id in algos %}<td class="{{ 'meilleur' if id == l.meilleur }}">{{ (l[id][0] * 1000)|nb(1) if l[id] is not none else '—' }}</td>{% endfor %}
+          <td>{{ l.dcharm[1]|nb if l.dcharm is not none else '—' }} / {{ l.declat[1]|nb if l.declat is not none else '—' }}</td></tr>
         {% endfor %}
       </table>
-      <p class="petit">Une exécution par point, le plus rapide en vert. Pour des mesures répétées : <code>python bench.py</code>.</p>
+      <p class="petit">Une exécution par point, le plus rapide en vert (arrêt au-delà de 10 s par algorithme). Pour des mesures répétées : <code>python bench.py</code>.</p>
       {% endif %}
     </section>
 
