@@ -54,8 +54,8 @@ def nb(x, d=0):
 
 def bases():
     out = {
-        "indonesie": ("Séjours en Indonésie", "indonesie_lieux.txt", "alphabet_lieux.csv", "indonesie_mois.txt"),
-        "article": ("Exemple de l'article", "exemple_article.txt", "alphabet_article.csv", None),
+        "indonesie": ("Séjours en Indonésie", "data/indonesie_lieux.txt", "data/alphabet_lieux.csv", "data/indonesie_mois.txt"),
+        "article": ("Exemple de l'article", "data/exemple_article.txt", "data/alphabet_article.csv", None),
     }
     for dossier, chemin in (("datasets", os.path.join(ICI, "datasets")), ("uploads", UPLOADS)):
         if not os.path.isdir(chemin):
@@ -69,7 +69,7 @@ def bases():
 
 def lire_photos():
     """Photos des lieux de la base Indonésie (Wikimedia Commons), par code d'item."""
-    chemin = os.path.join(ICI, "photos_lieux.csv")
+    chemin = os.path.join(ICI, "data/photos_lieux.csv")
     if not os.path.exists(chemin):
         return {}
     with open(chemin, encoding="utf-8") as f:

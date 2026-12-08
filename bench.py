@@ -20,7 +20,7 @@ from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter, NullLoca
 from miners import ALGOS, run
 
 JEUX = {
-    "indonesie": ("indonesie_lieux.txt", [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001]),
+    "indonesie": ("data/indonesie_lieux.txt", [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002, 0.001]),
     "chess": ("datasets/chess.dat", [0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6]),
     "mushroom": ("datasets/mushroom.dat", [0.5, 0.4, 0.3, 0.25, 0.2, 0.15, 0.1]),
     "retail": ("datasets/retail.dat", [0.05, 0.02, 0.01, 0.005, 0.0025, 0.001]),

@@ -1,4 +1,4 @@
-"""Tests : python -m unittest test_miners -v"""
+"""Tests : python -m unittest discover tests -v"""
 import math
 import os
 import random
@@ -75,7 +75,7 @@ class RandomBases(unittest.TestCase):
 
 
 class IndonesiaBase(unittest.TestCase):
-    db = read_db("indonesie_lieux.txt")
+    db = read_db("data/indonesie_lieux.txt")
     minsup = math.ceil(0.02 * len(db))
     expected = brute_force(db, minsup)
 

@@ -76,8 +76,8 @@ Enfin, le **test de subsomption** ne garde X que s'il n'est pas inclus dans un f
 
 ```python
 from miners import run
-patterns, secondes = run("dcharm", "indonesie_lieux.txt", 0.02)  # algo, base, support minimal relatif
+patterns, secondes = run("dcharm", "data/indonesie_lieux.txt", 0.02)  # algo, base, support minimal relatif
 # patterns = [((items...), support), ...] trié par support décroissant
 ```
 
-En ligne de commande : `python miners.py dcharm indonesie_lieux.txt 0.02`. Les tests (`python -m unittest test_miners -v`) comparent chaque algorithme à une force brute, sur cet exemple, sur 30 bases aléatoires et sur la base Indonésie.
+En ligne de commande : `python miners.py dcharm data/indonesie_lieux.txt 0.02`. Les tests (`python -m unittest discover tests -v`) comparent chaque algorithme à une force brute, sur cet exemple, sur 30 bases aléatoires et sur la base Indonésie.

@@ -1,10 +1,10 @@
-"""Construit indonesie_lieux.txt et alphabet_lieux.csv à partir de « Tourism Dataset.zip ».
+"""Construit data/indonesie_lieux.txt et data/alphabet_lieux.csv à partir de « data/Tourism Dataset.zip ».
 
 Une transaction est un séjour : les lieux distincts visités par un touriste, coupés dès que deux
 visites successives sont séparées de plus de MAX_GAP mois, plus son continent (31 à 35) et le mode
 de voyage dominant (36 à 40). Seuls les séjours d'au moins 2 lieux sont gardés.
 
-indonesie_mois.txt reprend les mêmes séjours, ligne pour ligne, avec les lieux groupés par mois
+data/indonesie_mois.txt reprend les mêmes séjours, ligne pour ligne, avec les lieux groupés par mois
 de visite (groupes séparés par « | ») : c'est le seul ordre chronologique disponible.
 """
 import csv
@@ -13,10 +13,10 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
 
-ZIP = "Tourism Dataset.zip"
-BASE = "indonesie_lieux.txt"
-ALPHABET = "alphabet_lieux.csv"
-MOIS = "indonesie_mois.txt"
+ZIP = "data/Tourism Dataset.zip"
+BASE = "data/indonesie_lieux.txt"
+ALPHABET = "data/alphabet_lieux.csv"
+MOIS = "data/indonesie_mois.txt"
 MAX_GAP = 1
 # Les AttractionCityId (1, 2, 3) ne correspondent pas aux CityId de City.xlsx : noms repris des adresses.
 VILLES = {"1": "Bali", "2": "Malang", "3": "Yogyakarta"}

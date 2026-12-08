@@ -17,12 +17,12 @@ L'interface n'utilise que Flask. Pour `analyse.py` et `bench.py`, il faut aussi 
 ## Utilisation
 
 ```
-python app.py                                     # interface sur http://127.0.0.1:5000
-python miners.py dcharm indonesie_lieux.txt 0.01  # extraction en ligne de commande
-python build_base.py                              # reconstruit la base à partir du zip
-python analyse.py                                 # règles, packages et figures
-python bench.py indonesie                         # temps selon le support
-python -m unittest test_miners -v                 # tests
+python app.py                                          # interface sur http://127.0.0.1:5000
+python miners.py dcharm data/indonesie_lieux.txt 0.01  # extraction en ligne de commande
+python build_base.py                                   # reconstruit la base à partir du zip
+python analyse.py                                      # règles, packages et figures
+python bench.py indonesie                              # temps selon le support
+python -m unittest discover tests -v                   # tests
 ```
 
 Sous Windows, `bench.py` ne coupe pas les exécutions au bout de 60 s, car `SIGALRM` n'existe que sous Linux.
@@ -45,12 +45,14 @@ Vous pouvez aussi charger votre propre base au format SPMF, avec « Utiliser ma 
 | Fichier | Rôle |
 |---|---|
 | `miners.py` | Apriori, Eclat, dEclat, dCharm |
-| `build_base.py` | construction des transactions à partir de `Tourism Dataset.zip` |
-| `indonesie_lieux.txt`, `alphabet_lieux.csv` | la base (un séjour par ligne) et la signification des codes |
-| `indonesie_mois.txt` | les mêmes séjours, lieux groupés par mois |
+| `build_base.py` | construction des transactions à partir de `data/Tourism Dataset.zip` |
+| `data/indonesie_lieux.txt`, `data/alphabet_lieux.csv` | la base (un séjour par ligne) et la signification des codes |
+| `data/indonesie_mois.txt` | les mêmes séjours, lieux groupés par mois |
 | `regles.py`, `parcours.py`, `prediction.py` | règles, arbres de parcours, prédiction |
 | `analyse.py`, `bench.py`, `tailles.py` | analyses et mesures pour le rapport |
 | `app.py`, `templates/` | l'interface web |
+| `data/photos_lieux.csv`, `public/static/lieux/` | photos des lieux et leurs crédits |
+| `tests/test_miners.py` | tests (force brute, prédiction, `run`) |
 | `docs/ALGORITHMES.md` | exemple déroulé pas à pas |
 | `results/` | courbes, tableaux et captures de l'interface |
 | `rapport/` | le rapport (docx et pdf) |

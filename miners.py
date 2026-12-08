@@ -3,7 +3,7 @@
 Chaque algorithme prend une liste de transactions (frozensets) et un support minimal absolu,
 et renvoie {itemset: support}. dCharm ne renvoie que les itemsets fermés.
 
-Usage : python miners.py ALGO BASE MIN_SUP   (ex. python miners.py dcharm indonesie_lieux.txt 0.02)
+Usage : python miners.py ALGO BASE MIN_SUP   (ex. python miners.py dcharm data/indonesie_lieux.txt 0.02)
 """
 import math
 import sys

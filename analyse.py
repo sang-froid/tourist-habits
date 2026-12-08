@@ -19,7 +19,7 @@ from build_base import ZIP, read_sheet
 from miners import dcharm, declat, read_db
 from regles import association_rules, expand_closed, read_alphabet
 
-BASE, ALPHABET, OUT = "indonesie_lieux.txt", "alphabet_lieux.csv", "results/analyse"
+BASE, ALPHABET, OUT = "data/indonesie_lieux.txt", "data/alphabet_lieux.csv", "results/analyse"
 MIN_SUP = 0.01
 MIN_SUP_ITINERAIRES = 0.002
 LIEUX = range(1, 31)  # 31 à 40 : continent et mode de voyage

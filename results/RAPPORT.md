@@ -16,9 +16,9 @@ Ces résultats rejoignent l'article de Zaki et Gouda (2003) : les diffsets ne so
 | Mesure | Le temps d'extraction seul (`time.perf_counter`). La lecture du fichier n'est pas comptée, mais la construction du format vertical (les tidsets) l'est, car elle fait partie du travail d'Eclat, de dEclat et de dCharm. |
 | Répétitions | Chaque point est la **médiane de 3 exécutions**, c'est-à-dire la valeur du milieu des 3 temps triés. Le CSV garde aussi le plus petit et le plus grand des 3 (`secondes_min`, `secondes_max`). Avant chaque exécution, la mémoire est nettoyée (`gc.collect()`) et la sortie de l'exécution précédente n'est plus gardée. |
 | Supports | Du plus grand au plus petit, pour chaque jeu. Si une exécution dépasse **60 s**, l'algorithme est arrêté et n'est plus testé aux supports plus bas. |
-| Vérification | À chaque support, Apriori, Eclat et dEclat doivent trouver le même nombre d'itemsets (un `assert` dans `bench.py`). Les 12 tests de `test_miners.py` comparent chaque algorithme à une force brute. |
+| Vérification | À chaque support, Apriori, Eclat et dEclat doivent trouver le même nombre d'itemsets (un `assert` dans `bench.py`). `tests/test_miners.py` compare chaque algorithme à une force brute (16 tests en tout, avec ceux de `run` et de la prédiction). |
 | Machine | Intel Core i5-13420H, 7 Go de RAM sous WSL2, Python 3.12.3, un seul cœur. |
-| Reproduire | `python bench.py` écrit un CSV (les chiffres) et un PNG (les courbes) par jeu dans ce dossier. `python tailles.py` affiche le tableau des tailles du §3 (la ligne Indonésie v2 s'obtient sur la branche `base-v2`). |
+| Reproduire | `python bench.py` écrit un CSV (les chiffres) et un PNG (les courbes) par jeu dans ce dossier. `python tailles.py` affiche le tableau des tailles du §3 (sur la base actuelle, la v2 ; les chiffres v1 viennent de la version précédente de `build_base.py`). |
 
 **Lire les figures.** L'axe horizontal est le support minimal, décroissant de gauche à droite : plus on va à droite, plus il y a de motifs à trouver. L'axe vertical est le temps, en échelle logarithmique : chaque graduation multiplie le temps par 2 ou par 2,5.
 
@@ -104,7 +104,7 @@ Notre dEclat passe aux diffsets dès les 2-itemsets sur tous les jeux. Sur Retai
 
 ![Indonésie](indonesie.png)
 
-La figure `indonesie.png` correspond à la base de la branche courante : la v1 sur `main`, la v2 sur `base-v2`. Le tableau ci-dessous donne les chiffres des deux versions.
+La figure `indonesie.png` correspond à la base actuelle, la v2. La v1 vient de la version précédente de `build_base.py` (voir `docs/BASES.md`). Le tableau ci-dessous donne les chiffres des deux versions.
 
 | Support minimal | Séjours (v1) | Fréquents v1 | Fréquents v2 | Temps v1 (Apriori / Eclat) | Temps v2 (Apriori / Eclat) |
 |---:|---:|---:|---:|---:|---:|
