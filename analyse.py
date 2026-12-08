@@ -17,7 +17,9 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 
 from build_base import ZIP, read_sheet
 from miners import dcharm, declat, read_db
-from regles import association_rules, expand_closed, read_alphabet
+from familles import expand_closed
+from regles import association_rules
+from textes import read_alphabet
 
 BASE, ALPHABET, OUT = "data/indonesie_lieux.txt", "data/alphabet_lieux.csv", "results/analyse"
 MIN_SUP = 0.01

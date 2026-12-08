@@ -9,7 +9,7 @@ from itertools import combinations
 
 from miners import apriori, dcharm, declat, eclat, read_db, run
 from prediction import chemin, suggestions
-from regles import fermes_et_maximaux
+from familles import fermes_et_maximaux
 
 A, C, D, T, W = 1, 2, 3, 4, 5
 PAPER = [frozenset(t) for t in ([A, C, T, W], [C, D, W], [A, C, T, W], [A, C, D, W], [A, C, D, T, W], [C, D, T])]

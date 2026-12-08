@@ -5,51 +5,36 @@ import math
 import os
 import re
 import tempfile
-import time
 
 from flask import Flask, Response, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
 import parcours
 import prediction
-from miners import ALGOS, read_db
-from regles import association_rules, expand_closed, fermes_et_maximaux, read_alphabet
+from familles import familles
+from graphique import courbe
+from miners import ALGOS, extraire, read_db
+from regles import association_rules
+from textes import (NOMS, description, etiquette, fmt, lire_chemin, lire_chronologie, lire_combinaisons, lire_itemsets,
+                    lire_regles, read_alphabet)
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 # Sur Vercel, seul le dossier temporaire est accessible en écriture : une base chargée y reste le temps de l'instance.
 UPLOADS = os.path.join(tempfile.gettempdir(), "uploads") if os.environ.get("VERCEL") else os.path.join(ICI, "uploads")
-NOMS = {"apriori": "Apriori", "eclat": "Eclat", "declat": "dEclat", "dcharm": "dCharm"}
-COULEURS = {"apriori": "#3b82f6", "eclat": "#f97316", "declat": "#14b8a6", "dcharm": "#eab308"}
 TYPES = {"frequents": "fréquents", "fermes": "fermés", "maximaux": "maximaux"}
 VUES = ("itemsets", "regles", "parcours", "prediction", "items", "comparer")
 PAR_PAGE = 20
-FR = {
-    "Beaches": "plage", "Nature & Wildlife Areas": "nature et faune sauvage", "Religious Sites": "site religieux",
-    "Points of Interest & Landmarks": "site emblématique", "Waterfalls": "cascade", "Water Parks": "parc aquatique",
-    "National Parks": "parc national", "Neighborhoods": "quartier", "Spas": "spa et massage", "Volcanos": "volcan",
-    "Speciality Museums": "musée", "Caverns & Caves": "grotte", "Flea & Street Markets": "rue commerçante et marché",
-    "Ballets": "spectacle de ballet", "Ancient Ruins": "ruines antiques", "History Museums": "musée d'histoire",
-    "Historic Sites": "site historique", "Africa": "Afrique", "America": "Amérique", "Asia": "Asie",
-    "Australia & Oceania": "Australie et Océanie", "Europe": "Europe", "Business": "voyage d'affaires",
-    "Couples": "en couple", "Family": "en famille", "Friends": "entre amis", "Solo": "seul",
-}
 
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 app.config["MAX_CONTENT_LENGTH"] = 50 * 1024 * 1024
 _cache = {}
 _evaluations = {}
+app.template_filter("nb")(fmt)
 
 
 @app.template_filter("gras")
 def gras(texte):
     return Markup(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", str(escape(texte))))
-
-
-@app.template_filter("nb")
-def nb(x, d=0):
-    """Nombre au format français : 3 815 ; 4,3 ; 0,5."""
-    texte = f"{x:,g}" if d is None else f"{x:,.{d}f}"
-    return texte.replace(",", " ").replace(".", ",")
 
 
 def bases():
@@ -85,50 +70,6 @@ def charger(base_id):
         mois = parcours.lire_mois(os.path.join(ICI, mois_path)) if mois_path else None
         _cache[cle] = (read_db(path), alpha, mois)
     return _cache[cle]
-
-
-def etiquette(i, alpha):
-    """(texte, catégorie, info-bulle) d'un item, pour l'affichage en pastille."""
-    if i not in alpha:
-        return str(i), "item", f"item {i}"
-    ligne = alpha[i]
-    nom = ligne["lieu"]
-    if nom.startswith("Continent="):
-        return nom.split("=", 1)[1], "continent", "continent d'origine"
-    if nom.startswith("Mode="):
-        return nom.split("=", 1)[1], "mode", "mode de voyage"
-    info = " · ".join(v for v in (ligne.get("region"), ligne.get("type")) if v)
-    return nom.replace(" - Bali", ""), "lieu", info or f"item {i}"
-
-
-def description(i, alpha):
-    texte, cat, _ = etiquette(i, alpha)
-    if cat == "continent":
-        return f"le touriste vient de {FR.get(texte, texte)}"
-    if cat == "mode":
-        return f"il voyage {FR.get(texte, texte)}"
-    ligne = alpha.get(i, {})
-    if ligne.get("region"):
-        return f"{FR.get(ligne.get('type'), ligne.get('type', '')).capitalize()} à {ligne['region']}"
-    return ""
-
-
-def extraire(db, algo, pct):
-    minsup = max(1, math.ceil(pct / 100 * len(db) - 1e-9))
-    t0 = time.perf_counter()
-    found = ALGOS[algo](db, minsup)
-    return found, minsup, time.perf_counter() - t0
-
-
-def familles(found, algo):
-    if algo == "dcharm":
-        if sum(2 ** len(x) for x in found) > 500_000:
-            return {"fermes": found}
-        freq = expand_closed(found)
-    else:
-        freq = found
-    fermes, maximaux = fermes_et_maximaux(freq)
-    return {"frequents": freq, "fermes": fermes, "maximaux": maximaux}
 
 
 def lire_nombre(valeur, defaut, bas, haut):
@@ -183,50 +124,6 @@ def paginer(lignes, page):
             "voisines": voisines, "debut": debut}
 
 
-def courbe(db, supports):
-    lignes = []
-    for s in sorted(supports, reverse=True):
-        ligne = {"support": s}
-        for algo in ALGOS:
-            found, _, secs = extraire(db, algo, s)
-            ligne[algo] = (secs, len(found))
-        ligne["meilleur"] = min(ALGOS, key=lambda a: ligne[a][0])
-        lignes.append(ligne)
-    return lignes, graphique(lignes)
-
-
-def graphique(lignes, largeur=820, hauteur=300, marges=(58, 20, 40, 46)):
-    """Coordonnées SVG de la courbe temps / support : temps en échelle log, supports décroissants de gauche à droite."""
-    gauche, droite, haut, bas = marges
-    xs = [l["support"] for l in lignes]
-    log_x = len(xs) > 1 and max(xs) / min(xs) > 10
-    fx = math.log10 if log_x else (lambda v: v)
-    x0, x1 = fx(max(xs)), fx(min(xs))
-    ms = [max(l[a][0], 1e-5) * 1000 for l in lignes for a in ALGOS]
-    graduations = [m * 10 ** k for k in range(math.floor(math.log10(min(ms))), math.ceil(math.log10(max(ms))) + 1)
-                   for m in (1, 2, 5)]
-    graduations = [g for g in graduations if min(ms) / 2 <= g <= max(ms) * 2]
-    y0, y1 = math.log10(min(graduations + ms)), math.log10(max(graduations + ms))
-
-    def px(v):
-        if x0 == x1:
-            return (gauche + largeur - droite) / 2
-        return gauche + (fx(v) - x0) / (x1 - x0) * (largeur - gauche - droite)
-
-    def py(t):
-        return hauteur - bas - (math.log10(t) - y0) / (y1 - y0 or 1) * (hauteur - haut - bas)
-
-    series = []
-    for algo in ALGOS:
-        points = [{"x": px(l["support"]), "y": py(max(l[algo][0], 1e-5) * 1000), "support": l["support"],
-                   "ms": l[algo][0] * 1000} for l in lignes]
-        series.append({"id": algo, "nom": NOMS[algo], "couleur": COULEURS[algo], "points": points,
-                       "trace": " ".join(f"{p['x']:.1f},{p['y']:.1f}" for p in points)})
-    return {"largeur": largeur, "hauteur": hauteur, "gauche": gauche, "droite": largeur - droite,
-            "haut": haut, "bas": hauteur - bas, "series": series,
-            "x": [(px(v), v) for v in xs], "y": [(py(g), g) for g in graduations]}
-
-
 def habiller(noeud, alpha, n, depart=None):
     """Ajoute à chaque nœud de l'arbre ses pastilles ; le lieu de départ est mis en évidence."""
     codes = [noeud["item"]] if "item" in noeud else sorted(noeud.get("etape", ()))
@@ -258,7 +155,7 @@ def vue_parcours(p, db, alpha, mois, freq, vue):
         vue["depart"] = depart
         vue["paires"] = [dict(q, pa=etiquette(q["a"], alpha), pb=etiquette(q["b"], alpha)) for q in paires[:12]]
         vue["villes"] = villes
-        vue["lecture"] = parcours.lire_chronologie(seqs, n, paires, villes, nom, depart)
+        vue["lecture"] = lire_chronologie(seqs, n, paires, villes, nom, depart)
         return
 
     choix = [i for i, _, _ in vue["choix"]]
@@ -268,7 +165,7 @@ def vue_parcours(p, db, alpha, mois, freq, vue):
     depart = p["depart"] if p["depart"] in choix else next((i for i in choix if i in candidats), choix[0])
     vue["depart"] = depart
     vue["arbre"] = habiller(parcours.arbre_combinaisons(freq, n, depart, candidats), alpha, n)
-    vue["lecture"] = parcours.lire_combinaisons(freq, n, depart, candidats, nom)
+    vue["lecture"] = lire_combinaisons(freq, n, depart, candidats, nom)
 
 
 def vue_prediction(p, db, alpha, freq, vue):
@@ -302,12 +199,12 @@ def vue_prediction(p, db, alpha, freq, vue):
     for i in lieux:
         regions.setdefault(alpha.get(i, {}).get("region") or "Items", []).append((i, etiquette(i, alpha)[0]))
     vue["regions"] = sorted(regions.items(), key=lambda kv: -len(kv[1]))
-    vue["lecture"] = prediction.lire_chemin(pas, connu, cat, lambda i: etiquette(i, alpha)[0])
+    vue["lecture"] = lire_chemin(pas, connu, cat, lambda i: etiquette(i, alpha)[0])
 
     cle = (p["base"], p["algo"], p["minsup"])
     if cle not in _evaluations:
         train = [t for k, t in enumerate(db) if k % 5]
-        found, _, _ = extraire(train, p["algo"], p["minsup"])
+        found, _, _ = extraire(train, p["algo"], p["minsup"] / 100)
         freq_train = familles(found, p["algo"]).get("frequents")
         _evaluations[cle] = prediction.evaluer(freq_train, len(train), db[::5], lieux) if freq_train else None
     vue["evaluation"] = _evaluations[cle]
@@ -342,7 +239,7 @@ def index():
     vue = {"nom": p["vue"] if p["vue"] in VUES else ""}
 
     if vue["nom"] in ("itemsets", "regles", "parcours", "prediction") and not erreurs:
-        found, minsup, secs = extraire(db, p["algo"], p["minsup"])
+        found, minsup, secs = extraire(db, p["algo"], p["minsup"] / 100)
         fam = familles(found, p["algo"])
         vue.update(minsup=minsup, secs=secs, total=len(found), familles={k: len(v) for k, v in fam.items()})
         freq = fam.get("frequents")
@@ -358,7 +255,7 @@ def index():
                     continue
                 lignes.append({"pastilles": items, "support": s, "pct": 100 * s / n})
             vue.update(paginer(lignes, p["page"]), max=lignes[0]["support"] if lignes else 1,
-                       lecture=parcours.lire_itemsets(fam, n, nom))
+                       lecture=lire_itemsets(fam, n, nom))
         elif freq is None or len(freq) > 20000:
             erreurs.append("Trop d'itemsets fréquents pour cette vue : augmentez le support minimal.")
         elif vue["nom"] == "regles":
@@ -366,7 +263,7 @@ def index():
             motif = p["cherche"].lower()
             if motif:
                 regles = [r for r in regles if any(motif in nom(i).lower() for i in r["x"] + r["y"])]
-            vue["lecture"] = parcours.lire_regles(regles, nom)
+            vue["lecture"] = lire_regles(regles, nom)
             vue.update(paginer(regles, p["page"]))
             vue["lignes"] = [{"x": [etiquette(i, alpha) for i in r["x"]], "y": [etiquette(i, alpha) for i in r["y"]],
                               "support": r["support"], "conf": 100 * r["confiance"], "lift": r["lift"]}
@@ -409,7 +306,7 @@ def export():
     if erreurs:
         return Response("\n".join(erreurs), status=400, mimetype="text/plain")
     db, alpha, _ = charger(p["base"])
-    found, _, _ = extraire(db, p["algo"], p["minsup"])
+    found, _, _ = extraire(db, p["algo"], p["minsup"] / 100)
     choisis = familles(found, p["algo"]).get(p["type"], found)
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")

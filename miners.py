@@ -142,18 +142,22 @@ def _dcharm_extend(classe, minsup, closed, tidsets):
 ALGOS = {"apriori": apriori, "eclat": eclat, "declat": declat, "dcharm": dcharm}
 
 
+def extraire(db, algo, min_sup):
+    """Renvoie ({itemset: support}, support absolu, secondes d'extraction). min_sup est relatif."""
+    # -1e-9 : 0.07 * 100 vaut 7.000000000000001 en flottant.
+    minsup = max(1, math.ceil(min_sup * len(db) - 1e-9))
+    start = time.perf_counter()
+    found = ALGOS[algo](db, minsup)
+    return found, minsup, time.perf_counter() - start
+
+
 def run(algo, path, min_sup):
     """Renvoie ([(items triés, support)] par support décroissant, secondes d'extraction). min_sup est relatif."""
     if algo.lower() not in ALGOS:
         raise ValueError(f"algo inconnu : {algo!r} (choix : {', '.join(ALGOS)})")
     if not 0 < min_sup <= 1:
         raise ValueError(f"min_sup doit être dans ]0, 1], reçu {min_sup}")
-    db = read_db(path)
-    # -1e-9 : 0.07 * 100 vaut 7.000000000000001 en flottant.
-    minsup = max(1, math.ceil(min_sup * len(db) - 1e-9))
-    start = time.perf_counter()
-    found = ALGOS[algo.lower()](db, minsup)
-    secs = time.perf_counter() - start
+    found, _, secs = extraire(read_db(path), algo.lower(), min_sup)
     patterns = sorted(((tuple(sorted(x)), s) for x, s in found.items()), key=lambda p: (-p[1], p[0]))
     return patterns, secs
 
