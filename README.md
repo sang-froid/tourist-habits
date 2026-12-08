@@ -48,9 +48,10 @@ Vous pouvez aussi charger votre propre base au format SPMF, avec « Utiliser ma 
 | `scripts/build_base.py` | construction des transactions à partir de `data/Tourism Dataset.zip` |
 | `data/indonesie_lieux.txt`, `data/alphabet_lieux.csv` | la base (un séjour par ligne) et la signification des codes |
 | `data/indonesie_mois.txt` | les mêmes séjours, lieux groupés par mois |
-| `regles.py`, `parcours.py`, `prediction.py` | règles, arbres de parcours, prédiction |
+| `familles.py`, `regles.py`, `parcours.py`, `prediction.py` | fermés et maximaux, règles, arbres de parcours, prédiction (calcul seul) |
+| `textes.py` | noms des items, format des nombres, phrases d'interprétation |
 | `scripts/analyse.py`, `scripts/bench.py`, `scripts/tailles.py` | analyses et mesures pour le rapport |
-| `app.py`, `templates/` | l'interface web |
+| `app.py`, `graphique.py`, `templates/` | l'interface web et la courbe de la vue Comparer |
 | `data/photos_lieux.csv`, `public/static/lieux/` | photos des lieux et leurs crédits |
 | `tests/test_miners.py` | tests (force brute, prédiction, `run`) |
 | `docs/ALGORITHMES.md` | exemple déroulé pas à pas |
