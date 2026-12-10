@@ -25,8 +25,6 @@ python -m scripts.bench indonesie                      # temps selon le support
 python -m unittest discover tests -v                   # tests
 ```
 
-Sous Windows, `scripts/bench.py` ne coupe pas les exécutions au bout de 60 s, car `SIGALRM` n'existe que sous Linux.
-
 Les jeux FIMI (`chess`, `mushroom`, `retail`, `T10I4D100K`) ne sont pas inclus. Pour les utiliser, placez-les dans `datasets/` : `scripts/bench.py` les mesure alors.
 
 ## L'interface

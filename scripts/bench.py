@@ -6,6 +6,7 @@ Les jeux FIMI se téléchargent dans datasets/ :
 """
 import csv
 import gc
+import multiprocessing
 import os
 import signal
 import statistics
@@ -28,7 +29,7 @@ JEUX = {
 }
 BUDGET = 60
 REPETITIONS = 3
-ALARME = hasattr(signal, "SIGALRM")  # absent sous Windows : pas de budget de temps
+ALARME = hasattr(signal, "SIGALRM")  # absent sous Windows : le budget passe alors par un processus séparé
 STYLE = {"apriori": ("#257de0", "o"), "eclat": ("#f47230", "s"), "declat": ("#00b894", "^"), "dcharm": ("#f2a600", "D")}
 ENCRE, ENCRE_2, GRILLE = "#191919", "#666666", "#e6e6e6"
 
@@ -42,6 +43,40 @@ def _alarme(secondes):
         signal.alarm(secondes)
 
 
+def _worker(algo, path, min_sup, conn):
+    gc.collect()
+    patterns, secs = run(algo, path, min_sup)
+    conn.send((len(patterns), secs))
+    conn.close()
+
+
+def _executer(algo, path, min_sup):
+    if ALARME:
+        gc.collect()
+        _alarme(BUDGET)
+        try:
+            patterns, secs = run(algo, path, min_sup)
+            return len(patterns), secs
+        finally:
+            _alarme(0)
+    ctx = multiprocessing.get_context("spawn")
+    parent, child = ctx.Pipe(duplex=False)
+    proc = ctx.Process(target=_worker, args=(algo, path, min_sup, child))
+    proc.start()
+    child.close()
+    try:
+        if not parent.poll(BUDGET):
+            proc.terminate()
+            proc.join()
+            raise TimeoutError
+        return parent.recv()
+    finally:
+        parent.close()
+        if proc.is_alive():
+            proc.terminate()
+        proc.join()
+
+
 def mesurer(jeu, path, supports):
     lignes, exclus = [], set()
     for min_sup in supports:
@@ -50,26 +85,21 @@ def mesurer(jeu, path, supports):
             if algo in exclus:
                 continue
             temps = []
+            n_pat = 0
             try:
                 for _ in range(REPETITIONS):
-                    patterns = None
-                    gc.collect()
-                    _alarme(BUDGET)
-                    patterns, secs = run(algo, path, min_sup)
-                    _alarme(0)
+                    n_pat, secs = _executer(algo, path, min_sup)
                     temps.append(secs)
             except TimeoutError:
                 print(f"  {algo:8} min_sup={min_sup:<7} > {BUDGET} s, arrêté pour la suite")
                 exclus.add(algo)
                 continue
-            finally:
-                _alarme(0)
             secs = statistics.median(temps)
-            nb[algo] = len(patterns)
-            lignes.append({"jeu": jeu, "algo": algo, "min_sup": min_sup, "nb_patterns": len(patterns),
+            nb[algo] = n_pat
+            lignes.append({"jeu": jeu, "algo": algo, "min_sup": min_sup, "nb_patterns": n_pat,
                            "secondes": round(secs, 4), "secondes_min": round(min(temps), 4),
                            "secondes_max": round(max(temps), 4)})
-            print(f"  {algo:8} min_sup={min_sup:<7} {len(patterns):>9} patterns {secs:9.3f} s"
+            print(f"  {algo:8} min_sup={min_sup:<7} {n_pat:>9} patterns {secs:9.3f} s"
                   f" (min {min(temps):.3f}, max {max(temps):.3f})")
         frequents = {a: n for a, n in nb.items() if a != "dcharm"}
         assert len(set(frequents.values())) <= 1, f"{jeu} à {min_sup} : résultats différents {frequents}"
