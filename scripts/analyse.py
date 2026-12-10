@@ -50,7 +50,7 @@ def style(ax, titre):
 
 
 def stats_brutes():
-    """Quelques chiffres sur le dataset d'origine, pour le rapport (§4)."""
+    """Quelques chiffres sur le dataset d'origine."""
     with zipfile.ZipFile(ZIP) as archive:
         visites = read_sheet(archive, "Transaction")
         users = read_sheet(archive, "User")

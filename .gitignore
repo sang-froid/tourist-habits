@@ -1,7 +1,33 @@
+# Python
 __pycache__/
-datasets/
-# Notes personnelles, non versionnées
-*.local.*
-~$*
-.vercel/
+*.py[cod]
 .venv/
+venv/
+
+# Environnement
+.env
+
+# Données téléchargées
+datasets/
+
+# Déploiement
+.vercel/
+
+# LaTeX
+*.aux
+*.fdb_latexmk
+*.fls
+*.lof
+*.lol
+*.lot
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+~$*
+.idea/
+.vscode/

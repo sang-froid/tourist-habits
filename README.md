@@ -48,7 +48,7 @@ Elle porte sur la base Indonésie et utilise dCharm. Sur cette base, les 4 algor
 | `data/indonesie_mois.txt` | les mêmes séjours, lieux groupés par mois |
 | `familles.py`, `regles.py`, `parcours.py`, `prediction.py` | fermés et maximaux, règles, arbres de parcours, prédiction (calcul seul) |
 | `textes.py` | noms des items, format des nombres, phrases d'interprétation |
-| `scripts/analyse.py`, `scripts/bench.py`, `scripts/tailles.py` | analyses et mesures pour le rapport |
+| `scripts/analyse.py`, `scripts/bench.py`, `scripts/tailles.py` | analyses, figures et mesures de temps |
 | `app.py`, `graphique.py`, `templates/` | l'interface web et la courbe de la vue Comparer |
 | `data/photos_lieux.csv`, `public/static/lieux/` | photos des lieux et leurs crédits |
 | `tests/test_miners.py` | tests (force brute, prédiction, `run`) |
@@ -56,4 +56,3 @@ Elle porte sur la base Indonésie et utilise dCharm. Sur cette base, les 4 algor
 | `docs/BASES.md` | construction des deux versions de la base |
 | `docs/BENCHMARK.md` | analyse des mesures de temps |
 | `results/` | sorties des scripts, régénérables : `bench/` (temps) et `analyse/` (règles, packages, figures) |
-| `rapport/` | le rapport (docx et pdf) et ses images, dont les captures de l'interface |
