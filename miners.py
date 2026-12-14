@@ -110,6 +110,37 @@ def _declat_extend(classe, minsup, out, tidsets):
             _declat_extend(nouvelle, minsup, out, tidsets=False)
 
 
+def declat_bascule(db, minsup):
+    # Une classe garde ses tidsets tant que ses diffsets seraient plus gros (|d(PXY)| = σ(PX) - σ(PXY)).
+    classe = [(frozenset([i]), t, len(t)) for i, t in vertical(db).items() if len(t) >= minsup]
+    classe.sort(key=lambda m: m[2])
+    out = {}
+    _bascule_extend(classe, minsup, out, tidsets=True)
+    return out
+
+
+def _bascule_extend(classe, minsup, out, tidsets):
+    for i, (X, eX, sX) in enumerate(classe):
+        out[X] = sX
+        nouvelle = []
+        for Y, eY, sY in classe[i + 1:]:
+            if tidsets:
+                e = eX & eY
+                s = len(e)
+            else:
+                e = eY - eX
+                s = sX - len(e)
+            if s >= minsup:
+                nouvelle.append((X | Y, e, s))
+        if not nouvelle:
+            continue
+        enfants_tid = tidsets
+        if tidsets and sum(sX - s for _, _, s in nouvelle) < sum(s for _, _, s in nouvelle):
+            nouvelle = [(Z, eX - t, s) for Z, t, s in nouvelle]
+            enfants_tid = False
+        _bascule_extend(nouvelle, minsup, out, tidsets=enfants_tid)
+
+
 def dcharm(db, minsup):
     classe = [[frozenset([i]), t, len(t)] for i, t in vertical(db).items() if len(t) >= minsup]
     classe.sort(key=lambda m: m[2])

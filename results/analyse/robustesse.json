@@ -1,0 +1,137 @@
+{
+  "ecart": [
+    {
+      "max_gap": 0,
+      "sejours": 5938,
+      "lieux_par_sejour": 2.28,
+      "mode_unique_pct": 89.0,
+      "triplet": [
+        3,
+        7,
+        8
+      ],
+      "triplet_support": 287,
+      "lifts": {
+        "Uluwatu, Tanah Lot": 1.89,
+        "Kuta Beach, Waterbom": 2.05,
+        "Waterbom, Tegalalang": 0.27
+      }
+    },
+    {
+      "max_gap": 1,
+      "sejours": 6409,
+      "lieux_par_sejour": 2.31,
+      "mode_unique_pct": 86.1,
+      "triplet": [
+        3,
+        7,
+        8
+      ],
+      "triplet_support": 308,
+      "lifts": {
+        "Uluwatu, Tanah Lot": 1.88,
+        "Kuta Beach, Waterbom": 1.86,
+        "Waterbom, Tegalalang": 0.31
+      }
+    },
+    {
+      "max_gap": 2,
+      "sejours": 6574,
+      "lieux_par_sejour": 2.32,
+      "mode_unique_pct": 84.5,
+      "triplet": [
+        3,
+        7,
+        8
+      ],
+      "triplet_support": 313,
+      "lifts": {
+        "Uluwatu, Tanah Lot": 1.87,
+        "Kuta Beach, Waterbom": 1.77,
+        "Waterbom, Tegalalang": 0.32
+      }
+    },
+    {
+      "max_gap": 3,
+      "sejours": 6716,
+      "lieux_par_sejour": 2.33,
+      "mode_unique_pct": 82.9,
+      "triplet": [
+        3,
+        7,
+        8
+      ],
+      "triplet_support": 316,
+      "lifts": {
+        "Uluwatu, Tanah Lot": 1.85,
+        "Kuta Beach, Waterbom": 1.71,
+        "Waterbom, Tegalalang": 0.33
+      }
+    }
+  ],
+  "regles": [
+    {
+      "regle": "Australie & Océanie + Famille → Waterbom",
+      "sejours": 306,
+      "confiance_pct": 49.4,
+      "lift": 3.5,
+      "p_valeur": 1.2e-112
+    },
+    {
+      "regle": "Asie + Couples → Tanah Lot + Uluwatu",
+      "sejours": 116,
+      "confiance_pct": 17.6,
+      "lift": 2.1,
+      "p_valeur": 3.5e-16
+    },
+    {
+      "regle": "Famille → Waterbom",
+      "sejours": 470,
+      "confiance_pct": 27.1,
+      "lift": 1.92,
+      "p_valeur": 1.3e-66
+    },
+    {
+      "regle": "Uluwatu → Tanah Lot",
+      "sejours": 537,
+      "confiance_pct": 42.3,
+      "lift": 1.88,
+      "p_valeur": 2.2e-71
+    },
+    {
+      "regle": "Europe → Yogyakarta Palace",
+      "sejours": 32,
+      "confiance_pct": 1.8,
+      "lift": 1.9,
+      "p_valeur": 3e-05
+    },
+    {
+      "regle": "Friends → Bromo",
+      "sejours": 34,
+      "confiance_pct": 2.8,
+      "lift": 2.36,
+      "p_valeur": 2.1e-07
+    },
+    {
+      "regle": "Solo → Malioboro",
+      "sejours": 10,
+      "confiance_pct": 2.0,
+      "lift": 2.35,
+      "p_valeur": 0.0086
+    },
+    {
+      "regle": "Solo → Merapi",
+      "sejours": 9,
+      "confiance_pct": 1.8,
+      "lift": 1.9,
+      "p_valeur": 0.044
+    },
+    {
+      "regle": "Monkey Forest → Merapi",
+      "sejours": 23,
+      "confiance_pct": 0.6,
+      "lift": 0.64,
+      "p_valeur": 1.0
+    }
+  ]
+}

@@ -51,7 +51,7 @@ Les mesures sont dans [`BENCHMARK.md`](BENCHMARK.md).
 - d(AT) = t(A) − t(T) = {4}, donc σ(AT) = 4 − 1 = 3.
 - Dans la classe de AC : d(ACT) = d(AT) − d(AC) = {4}, donc σ(ACT) = σ(AC) − 1 = 3.
 
-**Notre version.** Nous passons aux diffsets dès les 2-itemsets, sur toutes les données. L'article conseille de ne le faire que si σ(PXY) ≥ σ(PX)/2. Nous ne l'avons pas implémenté, ce qui pénalise dEclat sur les données creuses.
+**Notre version.** `declat` passe aux diffsets dès les 2-itemsets, sur toutes les données. L'article conseille de ne le faire que si σ(PXY) ≥ σ(PX)/2 : c'est ce que fait `declat_bascule`. Chaque classe garde ses tidsets tant que la somme de ses diffsets serait plus grande que celle de ses tidsets, puis passe aux diffsets pour toute la branche. `scripts/bascule.py` compare les deux versions.
 
 ## dCharm (Zaki et Gouda, 2003, d'après CHARM de Zaki et Hsiao, 2002)
 
@@ -70,7 +70,15 @@ Enfin, le **test de subsomption** ne garde X que s'il n'est pas inclus dans un f
 
 **Exemple.** A n'apparaît jamais sans C ni W, donc dCharm transforme directement A en ACW (support 4), sans produire AC ni AW. On obtient 7 fermés au lieu de 19 itemsets fréquents : C:6, CW:5, ACW:4, CD:4, CT:4, ACTW:3, CDW:3.
 
-**Notre version.** Le test de subsomption compare X à tous les fermés de même support. CHARM utilise plutôt une table de hachage dont la clé est la somme des tids ; nous ne l'avons pas implémentée, ce qui ralentit dCharm quand il y a beaucoup de fermés (Chess).
+**Notre version.** Le test de subsomption compare X à tous les fermés de même support. CHARM utilise plutôt une table de hachage dont la clé est la somme des tids. Nous ne l'avons pas implémentée, ce qui ralentit dCharm quand il y a beaucoup de fermés (Chess).
+
+## PrefixSpan (Pei et al., 2001)
+
+**Idée.** Une séquence est une liste d'éléments, ici les lieux visités chaque mois d'un séjour. PrefixSpan part de chaque item fréquent, puis prolonge le motif en profondeur. Pour un préfixe, il ne garde que la **base projetée** : la fin de chaque séquence qui contient le préfixe. Il y cherche les items qui prolongent le motif, soit dans le même élément (même mois), soit dans un élément suivant (un mois plus tard).
+
+**Exemple.** Avec les séquences ⟨{1}, {1,2,3}, {1,3}⟩, ⟨{1,4}, {3}⟩, ⟨{5,6}, {1,2}⟩ et ⟨{5}, {7}, {1,6}, {3}⟩ et *minsup* = 2, le préfixe ⟨1⟩ a pour base projetée ⟨{1,2,3}, {1,3}⟩, ⟨{3}⟩ et ⟨{6}, {3}⟩ (plus les restes du même élément). L'item 3 y apparaît dans un élément suivant dans 3 séquences : ⟨1 → 3⟩ a un support de 3.
+
+**Notre version.** `sequences.py`. La base projetée garde, pour chaque séquence, l'indice de l'élément où se termine le préfixe. Les tests comparent le résultat à une force brute.
 
 ## Utilisation
 

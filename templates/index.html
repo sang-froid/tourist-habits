@@ -291,6 +291,9 @@
   {% if vue.nom in ('itemsets', 'regles') %}
   <div class="segment"><label for="cherche">Contient</label><input type="text" id="cherche" name="cherche" value="{{ p.cherche }}" placeholder="un lieu, un profil…"></div>
   {% endif %}
+  {% if vue.nom == 'parcours' and p.arbre == 'chronologie' %}
+  <div class="segment court"><label for="seqsup">Support des séquences</label><span class="avec-unite"><input type="number" id="seqsup" name="seqsup" value="{{ '%g'|format(p.seqsup) }}" step="any" min="0.01" max="100">%</span></div>
+  {% else %}<input type="hidden" name="seqsup" value="{{ '%g'|format(p.seqsup) }}">{% endif %}
   <input type="hidden" name="arbre" value="{{ p.arbre }}">
   {% if p.depart != "" %}<input type="hidden" name="depart" value="{{ p.depart }}">{% endif %}
   {% if vue.selection is defined %}{% for k in ('continent', 'mode', 'etapes') if vue.selection[k] %}<input type="hidden" name="{{ k }}" value="{{ vue.selection[k] }}">{% endfor %}{% for v in vue.selection.vus %}<input type="hidden" name="vus" value="{{ v }}">{% endfor %}{% endif %}
@@ -390,7 +393,7 @@
         {% else %}Chaque niveau ajoute le lieu le plus souvent visité en plus. Le pourcentage est la part des transactions du niveau au-dessus ; le lift compare à la moyenne de la base. Itemsets fréquents de {{ algos[algo] }} à {{ p.minsup|nb(None) }} %.{% endif %}
       </p>
       <form class="choix-depart" method="get" action="/">
-        {% for k in ('minsup', 'taille', 'conf', 'lift', 'arbre') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
+        {% for k in ('minsup', 'taille', 'conf', 'lift', 'arbre', 'seqsup') %}<input type="hidden" name="{{ k }}" value="{{ p[k] }}">{% endfor %}
         <input type="hidden" name="vue" value="parcours">
         <div class="champ">
           <label for="depart">{{ 'Séjours passant par' if chrono else 'Point de départ' }}</label>
@@ -460,6 +463,21 @@
           <td><div class="partage"><i style="width: {{ (100 * q.part)|round(1) }}%"></i></div></td></tr>
         {% endfor %}
       </table>
+      {% endif %}
+      {% if vue.sequences %}
+      {% set sq = vue.sequences %}
+      <h3 class="groupe">Motifs séquentiels (PrefixSpan)</h3>
+      <p class="petit">Un séjour est une séquence de mois ; les lieux d'un même mois forment un élément. PrefixSpan cherche les suites de mois partagées par au moins {{ sq.minsup|nb }} séjours ({{ p.seqsup|nb(None) }} % de la base) : {{ sq.total|nb }} motifs en {{ (1000 * sq.secs)|nb }} ms, dont {{ sq.nb|nb }} sur au moins deux mois{% if vue.depart %} qui passent par le lieu choisi{% endif %}.</p>
+      {% if sq.lignes %}
+      <table class="gauche">
+        <tr><th>Motif (un mois, puis un mois suivant)</th><th class="n">Séjours</th><th>Support</th></tr>
+        {% for l in sq.lignes %}
+        <tr><td>{% for e in l.elements %}{% if not loop.first %}<span class="fleche"> → </span>{% endif %}{% for texte, cat, info in e %}<span class="pastille {{ cat }}" title="{{ info }}">{{ texte }}</span>{% endfor %}{% endfor %}</td>
+          <td class="n">{{ l.support|nb }}</td>
+          <td><div class="jauge"><span class="fond"><i style="width: {{ (100 * l.support / sq.max)|round(1) }}%"></i></span><em>{{ l.pct|nb(2) }} %</em></div></td></tr>
+        {% endfor %}
+      </table>
+      {% else %}<p class="vide">Aucun motif sur plusieurs mois à ce support. Baissez le support des séquences (0,2 % par exemple).</p>{% endif %}
       {% endif %}
       {% endif %}
       {% endif %}

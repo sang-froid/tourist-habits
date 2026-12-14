@@ -4,12 +4,14 @@ import io
 import math
 import os
 import re
+import time
 
 from flask import Flask, Response, render_template, request, url_for
 from markupsafe import Markup, escape
 
 import parcours
 import prediction
+import sequences
 from familles import familles
 from graphique import courbe
 from miners import extraire, read_db
@@ -74,7 +76,7 @@ def lire_params():
     p["depart"] = int(p["depart"]) if p["depart"].isdigit() else ""
     p["page"] = max(1, int(p["page"])) if p["page"].isdigit() else 1
     for champ, defaut, bas, haut in (("minsup", 1.0, 0.001, 100), ("conf", 30.0, 0, 100), ("lift", 1.2, 0, 1000),
-                                     ("taille", 1, 1, 50)):
+                                     ("taille", 1, 1, 50), ("seqsup", 0.2, 0.01, 100)):
         p[champ], ok = lire_nombre(a.get(champ, defaut), defaut, bas, haut)
         if not ok:
             erreurs.append(f"Valeur invalide pour {champ} : {a.get(champ)!r}")
@@ -83,7 +85,7 @@ def lire_params():
 
 
 def lien(p, **changes):
-    q = {k: p[k] for k in ("minsup", "taille", "cherche", "conf", "lift", "type", "arbre", "depart", "vue")}
+    q = {k: p[k] for k in ("minsup", "taille", "cherche", "conf", "lift", "type", "arbre", "depart", "vue", "seqsup")}
     q.update(changes)
     return url_for("index", **{k: (f"{v:g}" if isinstance(v, float) else v) for k, v in q.items() if v != ""})
 
@@ -129,6 +131,7 @@ def vue_parcours(p, db, alpha, mois, freq, vue):
         vue["paires"] = [dict(q, pa=etiquette(q["a"], alpha), pb=etiquette(q["b"], alpha)) for q in paires[:12]]
         vue["villes"] = villes
         vue["lecture"] = lire_chronologie(seqs, n, paires, villes, nom, depart)
+        vue_motifs_sequentiels(p, mois, alpha, depart, vue)
         return
 
     choix = [i for i, _, _ in vue["choix"]]
@@ -139,6 +142,22 @@ def vue_parcours(p, db, alpha, mois, freq, vue):
     vue["depart"] = depart
     vue["arbre"] = habiller(parcours.arbre_combinaisons(freq, n, depart, candidats), alpha, n)
     vue["lecture"] = lire_combinaisons(freq, n, depart, candidats, nom)
+
+
+def vue_motifs_sequentiels(p, mois, alpha, depart, vue):
+    minsup = max(1, math.ceil(p["seqsup"] / 100 * len(mois) - 1e-9))
+    cle = ("prefixspan", minsup)
+    if cle not in _cache:
+        debut = time.perf_counter()
+        motifs = sequences.prefixspan(mois, minsup)
+        _cache[cle] = (motifs, time.perf_counter() - debut)
+    motifs, secs = _cache[cle]
+    multi = sequences.motifs_multi_mois(motifs, depart)
+    vue["sequences"] = {
+        "minsup": minsup, "secs": secs, "total": len(motifs), "nb": len(multi),
+        "lignes": [{"elements": [[etiquette(i, alpha) for i in e] for e in m], "support": s,
+                    "pct": 100 * s / len(mois)} for m, s in multi[:15]],
+        "max": multi[0][1] if multi else 1}
 
 
 def vue_prediction(p, db, alpha, freq, vue):

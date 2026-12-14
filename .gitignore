@@ -10,9 +10,6 @@ venv/
 # Données téléchargées
 datasets/
 
-# Déploiement
-.vercel/
-
 # LaTeX
 *.aux
 *.fdb_latexmk

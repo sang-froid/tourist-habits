@@ -1,0 +1,16 @@
+jeu,min_sup,algo,nb_patterns,secondes
+chess,0.7,eclat,48731,13.4528
+chess,0.7,declat,48731,0.3955
+chess,0.7,declat_bascule,48731,0.4768
+mushroom,0.2,eclat,53583,14.5292
+mushroom,0.2,declat,53583,0.8658
+mushroom,0.2,declat_bascule,53583,0.9377
+retail,0.001,eclat,7589,18.6914
+retail,0.001,declat,7589,49.6682
+retail,0.001,declat_bascule,7589,19.9787
+T10I4D100K,0.001,eclat,27532,10.2275
+T10I4D100K,0.001,declat,27532,19.4834
+T10I4D100K,0.001,declat_bascule,27532,10.1683
+indonesie,0.001,eclat,1736,0.0292
+indonesie,0.001,declat,1736,0.0451
+indonesie,0.001,declat_bascule,1736,0.0254

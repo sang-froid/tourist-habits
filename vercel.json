@@ -1,8 +1,0 @@
-{
-  "functions": {
-    "app.py": {
-      "maxDuration": 60,
-      "excludeFiles": "{public/**,results/**,docs/**,datasets/**,data/Tourism*.zip,tests/**,scripts/**,*.md}"
-    }
-  }
-}

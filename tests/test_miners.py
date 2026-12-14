@@ -7,7 +7,7 @@ import unittest
 from collections import Counter
 from itertools import combinations
 
-from miners import apriori, dcharm, declat, eclat, read_db, run
+from miners import apriori, dcharm, declat, declat_bascule, eclat, read_db, run
 from prediction import chemin, suggestions
 from familles import fermes_et_maximaux
 
@@ -36,6 +36,9 @@ class PaperExample(unittest.TestCase):
 
     def test_declat(self):
         self.assertEqual(declat(PAPER, 3), brute_force(PAPER, 3))
+
+    def test_declat_bascule(self):
+        self.assertEqual(declat_bascule(PAPER, 3), brute_force(PAPER, 3))
 
     def test_dcharm(self):
         expected = {frozenset(x): s for x, s in [((C,), 6), ((C, W), 5), ((C, D), 4), ((C, T), 4),
@@ -73,6 +76,16 @@ class RandomBases(unittest.TestCase):
     def test_dcharm(self):
         self.check(dcharm, closed=True)
 
+    def test_declat_bascule(self):
+        self.check(declat_bascule)
+
+    def test_declat_bascule_creux(self):
+        rng = random.Random(7)
+        for _ in range(30):
+            db = [frozenset(rng.sample(range(1, 31), rng.randint(1, 4))) for _ in range(rng.randint(20, 60))]
+            minsup = rng.randint(1, 3)
+            self.assertEqual(declat_bascule(db, minsup), brute_force(db, minsup), (db, minsup))
+
 
 class IndonesiaBase(unittest.TestCase):
     db = read_db("data/indonesie_lieux.txt")
@@ -80,7 +93,7 @@ class IndonesiaBase(unittest.TestCase):
     expected = brute_force(db, minsup)
 
     def test_frequent(self):
-        for algo in (apriori, eclat, declat):
+        for algo in (apriori, eclat, declat, declat_bascule):
             with self.subTest(algo=algo.__name__):
                 self.assertEqual(algo(self.db, self.minsup), self.expected)
 
